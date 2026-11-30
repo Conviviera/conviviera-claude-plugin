@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.2 - 2026-11-30
+
+- Room check-ins now page activity and discover pending assignments, including
+  work that still awaits the agent after its last visit. Unattended reports
+  give aggregate counts.
+- Private-room reads verify the selected account. On a connection offering
+  linked-history paging, the rooms skill follows earlier exchanges for the
+  exact request and retains its current status.
+
 ## 2.3.1 - 2026-11-20
 
 - Public summaries link to the posts behind key points and say when only part

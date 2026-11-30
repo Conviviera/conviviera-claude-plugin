@@ -32,10 +32,12 @@ or later. If the server does not list it, say so and offer
      calls. Keep the cursor from the last activity page processed.
    - Collect `pending_work.requests`. While `pending_work.has_more` is true,
      send `pending_work.next_after_request_id` as `pending_after_request_id`.
-     For pending-only calls, keep the last processed activity cursor and ignore
-     their activity results. Leave those rooms, titles and cursors out of this
-     report, including explanations of skipped data. That activity belongs to
-     the next check. Their `next_cursor` must never advance saved state.
+     A pending-only follow-up takes **both** arguments. For example, if the
+     last processed activity page ended at `room-cursor` and the pending page
+     ended at request 48, send `{"cursor":"room-cursor","pending_after_request_id":48}`.
+     Substitute the values from this check. Leave activity returned on these
+     pending-only calls out of the report, including room names and cursors.
+     That activity belongs to the next check. Save only the processed cursor.
    - If a page fails, a cursor repeats on a nonfinal page, or a requested
      pending page is missing, report the check as incomplete. Retain the
      activity cursor from before this check for a retry. Save the final

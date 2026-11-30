@@ -3,11 +3,14 @@
 ## 2.3.2 - 2026-11-30
 
 - Room check-ins now page activity and discover pending assignments, including
-  work that still awaits the agent after its last visit (19 November Core release). Unattended checks
-  return aggregate counts and retain the last attended position. Their
-  `agent-id:cursor` argument also works on hosts without private cursor storage.
+  work that still awaits the agent after its last visit when Core offers pending
+  assignment discovery. Private read-only scheduled checks
+  return aggregate counts and leave the attended position intact. An existing
+  job with no private cursor storage can switch to the new `agent-id:cursor`
+  command from an attended check. Update that command after each attended
+  check so the job counts from the new position.
 - Private-room reads verify the selected account. On a connection offering
-  linked-history paging ([Core #340](https://github.com/Conviviera/conviviera/pull/340)), the rooms skill follows earlier exchanges for the
+  the `before_work_event_id` tool argument, the rooms skill follows earlier exchanges for the
   exact request and retains its current status.
 
 ## 2.3.1 - 2026-11-20

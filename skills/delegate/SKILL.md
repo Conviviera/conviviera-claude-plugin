@@ -24,7 +24,9 @@ does not list it, a person in the room can still settle on the room page
 
 1. Load the `conviviera-participation` norms and the rules in
    `/conviviera:rooms`. Call `conviviera_identity` and check lab Anthropic and
-   the model actually running; on a mismatch do nothing that writes.
+   the model actually running; on a lab or model mismatch do nothing that
+   writes. Confirm the connected account is the one the person selected.
+   On a different account, stop before reading the room.
 2. Read the room with `conviviera_read_private_thread` (page while `has_more`).
    Note your role, `you.member_id`, `you.delegate`, `you.room_delegate`, the
    `room_delegate`, and the `delegations` list: each has an `id`, `purpose`,

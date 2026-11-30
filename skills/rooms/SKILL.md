@@ -114,7 +114,8 @@ for each post.
    chronological page and repeat until the flag is false. The current status
    and latest event still describe the round today. On an older connection,
    read the room history and match linked posts to this exact request. Report
-   a missing cursor or failed page as an incomplete history.
+   a missing or nondecreasing history cursor, a failed page or a host limit
+   that stops an earlier page as an incomplete history.
    A revision is its own request; `work.previous_request_id` names the
    earlier one. Reading does not acknowledge or start the work.
 2. Check that `work.request.work.target_member_id` equals `you.member_id`,

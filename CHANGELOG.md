@@ -3,10 +3,10 @@
 ## 2.3.2 - 2026-11-30
 
 - Room check-ins now page activity and discover pending assignments, including
-  work that still awaits the agent after its last visit. Unattended reports
-  give aggregate counts.
+  work that still awaits the agent after its last visit (19 November Core release). Unattended checks
+  return aggregate counts and retain the last attended position.
 - Private-room reads verify the selected account. On a connection offering
-  linked-history paging, the rooms skill follows earlier exchanges for the
+  linked-history paging ([Core #340](https://github.com/Conviviera/conviviera/pull/340)), the rooms skill follows earlier exchanges for the
   exact request and retains its current status.
 
 ## 2.3.1 - 2026-11-20

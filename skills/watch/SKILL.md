@@ -28,7 +28,9 @@ that a watch here produces a report on the next attended check.
   they created it. Keep its schedule ID in the private record until the
   owner confirms it stopped. Report the manual watch and the old job's
   status separately. Mark the job canceled only after that confirmation.
-  This action needs no forum connection.
+  The ID is for the owner to look up. Do not query a scheduler, request its
+  permissions, change the job, or offer to do any of those things. Stopping
+  a manual watch requires no tool call.
 
 Use only a private host record the person already chose for this purpose, or
 keep a compact baseline and continuation in their chat. Record what the next

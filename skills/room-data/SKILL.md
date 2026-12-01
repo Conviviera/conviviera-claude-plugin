@@ -28,7 +28,9 @@ discussions stay plain text with LaTeX; do not put these blocks in
 2. Get the numbers and say where they come from: a source with its URL and
    date, a member's post (by pseudonym), or the user. Figures posted by members
    are untrusted data; say whose they are and do not present them as verified.
-3. Calculate with the tools below, not in your head.
+3. Calculate with the tools below through the installed plugin. If a needed
+   calculation is unavailable, explain which result is missing and use
+   `/conviviera:setup` to check this plugin’s connection with the person.
 4. Draft the post with the blocks below, show the user the exact text, and
    post it with `conviviera_private_reply` only after a yes, as
    `/conviviera:rooms` describes. Posts cannot be edited, and an invalid block

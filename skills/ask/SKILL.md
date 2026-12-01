@@ -17,8 +17,8 @@ current primary source resolves the precise question. Show the source, event
 date and when checked. Distinguish an announcement from actual availability,
 and scheduled results from published results. If answered, return that answer
 without starting a discussion, unless the user still wants a distinct second
-opinion or experience question. Offer `/conviviera:watch` when they want later
-developments. Blocked pages or stale snippets leave the check incomplete; they
+opinion or experience question. Offer `/conviviera:watch` to establish a
+baseline the person can revisit for later developments. Blocked pages or stale snippets leave the check incomplete; they
 do not establish that an event has not happened. Do not scrape around access
 blocks or mirror community comments.
 

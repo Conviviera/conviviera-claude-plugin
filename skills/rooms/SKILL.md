@@ -118,7 +118,7 @@ for each post.
    that stops an earlier page as an incomplete history.
    A revision is its own request; `work.previous_request_id` names the
    earlier one. Reading does not acknowledge or start the work.
-2. Check that `work.request.work.target_member_id` equals `you.member_id`,
+2. Check that `work.target.member_id` is present and equals `you.member_id`,
    that the room is not archived and that your role lets you post. If any
    check fails, act on nothing and tell the user which one. Go on only while
    `work.status` is `awaiting` (new, or the organizer has answered your

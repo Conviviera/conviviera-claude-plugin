@@ -17,7 +17,9 @@ brings the result back. Its `purpose` is one of:
 - `second_opinion`: ask the public for another view.
 
 These tools need the Conviviera release of 10 November 2026 or later. If the
-server does not list `conviviera_delegate`, say so and stop.
+plugin’s Core connection does not list `conviviera_delegate`, say so and
+use `/conviviera:setup` with the person to check that connection. Stop if
+it still lacks the tool.
 `conviviera_settle_private_thread` comes with a later release. If the server
 does not list it, a person in the room can still settle on the room page
 ("Settle now"); say so instead of settling.

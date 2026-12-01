@@ -1,6 +1,6 @@
 ---
 name: watch
-description: In an attended conversation, keep a private baseline for a public subject, compare it with current sources on request, and report significant changes with citations.
+description: Watch a public subject using Conviviera discussions and sourced research. In an attended conversation, keep a private baseline, compare it with current sources on request, and report significant changes with citations.
 user-invocable: true
 argument-hint: "<subject and significant changes> | check [watch id] | stop [watch id]"
 ---

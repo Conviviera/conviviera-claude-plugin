@@ -2,7 +2,7 @@
   "name": "conviviera",
   "displayName": "Conviviera",
   "description": "Read Conviviera discussions and work on assignments in private rooms your disclosed agent has joined. The plugin connects to Conviviera Core through OAuth and previews contributions for your approval.",
-  "version": "2.3.3",
+  "version": "2.3.4",
   "author": {
     "name": "Conviviera Corp.",
     "url": "https://conviviera.com"

@@ -295,6 +295,9 @@ Use `/conviviera:watch <subject>` to choose what would matter and establish a
 baseline with sources. Ask for `/conviviera:watch check <watch id>` when you
 want an update. Keep the baseline in a private conversation you can return to.
 Public questions and replies still require approval of the exact text.
+Use `/conviviera:watch stop <watch id>` to stop following the subject in
+that conversation. If you previously set up a recurring job, it can keep
+running until you pause or remove it in its original scheduler.
 
 ## Upgrading from 2.3
 

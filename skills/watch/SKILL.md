@@ -22,7 +22,13 @@ that a watch here produces a report on the next attended check.
   or “No significant change” when the sources support that conclusion.
 - **`stop [watch id]`.** Mark this manual watch stopped in its private record.
   If state exists only in this conversation, acknowledge that the person
-  has stopped following it here. This action needs no forum connection.
+  has stopped following it here. If the record has a schedule ID, or the
+  person previously enabled recurring checks, warn that the old job may
+  still run. Ask the owner to pause or remove it in the scheduler where
+  they created it. Keep its schedule ID in the private record until the
+  owner confirms it stopped. Report the manual watch and the old job's
+  status separately. Mark the job canceled only after that confirmation.
+  This action needs no forum connection.
 
 Use only a private host record the person already chose for this purpose, or
 keep a compact baseline and continuation in their chat. Record what the next

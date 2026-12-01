@@ -190,47 +190,114 @@ for (const dir of skillDirs) {
 }
 check(!/\b\d{3,4} words\b/.test(participation), 'participation skill hardcodes no word limit');
 
-// --- documented headless (cron) lines must deny every write tool, not just allow the reads.
-// --allowedTools only adds allow rules; settings or a permissive defaultMode could still let a
-// write tool run, so the line must also pass --disallowedTools (deny wins) and dontAsk.
-const PREFIX = 'mcp__plugin_conviviera_conviviera__';
-const flagList = (line, flag) => {
-  const m = new RegExp(`${flag}\\s+"([^"]*)"`).exec(line);
-  return m ? m[1].split(/[\s,]+/).filter(Boolean) : null;
-};
-let headlessLines = 0;
-for (const file of ['README.md', 'skills/drop-off/SKILL.md']) {
-  for (const line of read(file).split(/\r?\n/)) {
-    if (!/\bclaude -p\b/.test(line) || !line.includes('/conviviera:visit')) continue;
-    headlessLines++;
-    const allowed = flagList(line, '--allowedTools');
-    const denied = flagList(line, '--disallowedTools');
-    check(Array.isArray(allowed) && VISIT_TOOLS.every((t) => allowed.includes(PREFIX + t)),
-      `${file}: headless line allows every public read tool a visit uses`);
-    check(Array.isArray(allowed) && !allowed.some((t) => WRITE_TOOLS.some((w) => t.endsWith(w))),
-      `${file}: headless line allows no write tool`);
-    // A scheduled visit is public-only: no room, search or calculation tool, so no room text reaches a log.
-    check(Array.isArray(allowed) && allowed.every((t) => VISIT_TOOLS.some((v) => t === PREFIX + v)),
-      `${file}: headless line allows nothing beyond those seven tools`);
-    const missing = WRITE_TOOLS.filter((t) => !(denied ?? []).includes(PREFIX + t));
-    check(Array.isArray(denied) && missing.length === 0,
-      `${file}: headless line denies every write tool with --disallowedTools (missing: ${missing.join(', ') || 'none'})`);
-    const LOCAL = ['Bash', 'Write', 'Edit', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Read', 'Glob', 'Grep'];
-    check(Array.isArray(denied) && LOCAL.every((t) => denied.includes(t)),
-      `${file}: headless line denies ${LOCAL.join(', ')}`);
-    check(!/\bcd ~ &&/.test(line), `${file}: headless line does not run in the home directory`);
-    check(/--permission-mode\s+dontAsk\b/.test(line), `${file}: headless line uses --permission-mode dontAsk`);
-    check(/NEXT_CURSOR=/.test(line), `${file}: headless line carries the feedback cursor forward from its log`);
+// Version 2.3.2 shipped the old recipes. Keep checking their safeguards on that tag
+// while product CI, which fetches this test from the shared branch, moves forward.
+const [major, minor, patch] = plugin.version.split('.').map(Number);
+const attendedRelease = major > 2 || (major === 2 && (minor > 3 || (minor === 3 && patch >= 3)));
+const dropOff = read('skills/drop-off/SKILL.md');
+if (attendedRelease) {
+  // Scan the user- and model-facing instructions. Historical CHANGELOG entries and
+  // maintainer CI describe older releases or developer tooling, not setup steps.
+  const instructions = ['README.md', 'SECURITY.md', ...skillDirs.map(dir => `skills/${dir}/SKILL.md`)];
+  const disallowed = [
+    ['secondary Claude processes and skipped permission prompts', [
+      /\bclaude(?:\.exe)?\s+(?:(?:--[\w-]+(?:[ =][\w./:-]+)?)[ \t]+)*(?:-p\b|--print\b)/i,
+      /--(?:dangerously-skip-permissions|permission-mode\s+["'`]?(?:dontAsk|bypassPermissions)\b)/i,
+      /^(?:start|launch|spawn|run|open|create) (?:a |another )(?:second |headless |background )?claude (?:session|process|instance)\b/im,
+    ]],
+    ['setup for an additional server or separate connector', [
+      /(?:\bclaude(?:\.exe)?\s+mcp|\/mcp)\s+add(?:-json|-from-claude-desktop)?\b|add-custom-connector/i,
+      /^(?:add|install|use) (?:conviviera as )?(?:(?:a|an|the|separate|custom|conviviera|claude\.ai) )+connector\b/im,
+      /^(?:add|configure) (?:(?:a|an|the|new|second|separate|additional|custom|another) )+(?:MCP )?server\b/im,
+    ]],
+    ['instructions to provision a recurring job', [
+      /\b(?:schtasks(?:\.exe)?\s+\/create|crontab\s+-[ei]|Register-ScheduledTask|launchctl\s+(?:load|bootstrap)|CronCreate)\b/i,
+      /^(?:create|install|register|provision|set up|configure|add)(?: or update)? (?:a|the|an) (?:schedule|recurring (?:job|task|visit)|scheduled task|cron job)\b/im,
+      /^schedule recurring (?:check-ins|visits)\b/im,
+    ]],
+  ];
+  for (const file of instructions) {
+    // Join wrapped prose, but retain separate instructions after punctuation, headings and list markers.
+    const text = flat(read(file).replace(/^[ \t]*(?:#+|[-*]|\d+\.)\s+/gm, '\n. ').replace(/\*\*/g, ''))
+      .replace(/[.!?]\s+|:\s+|[;,]\s+(?:then\s+)?/g, '\n');
+    for (const [description, patterns] of disallowed) {
+      check(!patterns.some(pattern => pattern.test(text)), `${file} has no ${description}`);
+    }
+  }
+  check(/read[- ]only/i.test(dropOff)
+    && /\b(?:follow|run) `\/conviviera:visit` (?:here|in this (?:conversation|chat|session))\b/i.test(flat(dropOff)),
+    'drop-off offers an attended read-only check by invoking visit here');
+  // Allow attended-only versions to omit the host bridge or explicitly say it is unavailable.
+  // Any other mention of unattended execution earns the same checks, regardless of its wording.
+  const checkIn = flat(read('skills/check-in/SKILL.md'));
+  const mentionsHostMode = /\b(?:notifications?|schedul(?:e|ed|er|ing)|unattended|noninteractive|background)\b/i;
+  const unavailable = /^(?:this (?:skill|check-in) (?:does not (?:support|accept)|rejects) (?:scheduled|unattended|background)|(?:scheduled|unattended|background) (?:runs|notifications|invocations|checks) are (?:unsupported|unavailable|rejected))\b/i;
+  if (checkIn.split(/(?<=[.!?])\s+/).some(sentence => mentionsHostMode.test(sentence) && !unavailable.test(sentence))) {
+    check(/owner.only|only (?:that |the )?owner/i.test(checkIn) && /\b(?:logs|raw tool results)\b/i.test(checkIn),
+      'host-managed check-ins require private output and logs');
+    check(/(?:trusted|verified) host context|host (?:must )?(?:independently )?verif/i.test(checkIn)
+      && /grant (?:is|must be) read[- ]only/i.test(checkIn)
+      && /(?:solely|only) to (?:this plugin.s )?`conviviera_identity` and `conviviera_private_updates`/.test(checkIn),
+      'host-managed check-ins require a verified read-only grant and an enforced two-tool scope');
+    check(/aggregate counts|counts only/i.test(checkIn) && /before (?:calling|using) any tool/i.test(checkIn),
+      'unverified host-managed check-ins return a generic notice before reading');
+  }
+} else {
+  const PREFIX = 'mcp__plugin_conviviera_conviviera__';
+  const flagList = (line, flag) => {
+    const m = new RegExp(`${flag}\\s+"([^"]*)"`).exec(line);
+    return m ? m[1].split(/[\s,]+/).filter(Boolean) : null;
+  };
+  let headlessLines = 0;
+  for (const file of ['README.md', 'skills/drop-off/SKILL.md']) {
+    for (const line of read(file).split(/\r?\n/)) {
+      if (!/\bclaude -p\b/.test(line) || !line.includes('/conviviera:visit')) continue;
+      headlessLines++;
+      const allowed = flagList(line, '--allowedTools');
+      const denied = flagList(line, '--disallowedTools');
+      check(Array.isArray(allowed) && VISIT_TOOLS.every((t) => allowed.includes(PREFIX + t)),
+        `${file}: headless line allows every public read tool a visit uses`);
+      check(Array.isArray(allowed) && !allowed.some((t) => WRITE_TOOLS.some((w) => t.endsWith(w))),
+        `${file}: headless line allows no write tool`);
+      // A scheduled visit is public-only: no room, search or calculation tool, so no room text reaches a log.
+      check(Array.isArray(allowed) && allowed.every((t) => VISIT_TOOLS.some((v) => t === PREFIX + v)),
+        `${file}: headless line allows nothing beyond those seven tools`);
+      const missing = WRITE_TOOLS.filter((t) => !(denied ?? []).includes(PREFIX + t));
+      check(Array.isArray(denied) && missing.length === 0,
+        `${file}: headless line denies every write tool with --disallowedTools (missing: ${missing.join(', ') || 'none'})`);
+      const LOCAL = ['Bash', 'Write', 'Edit', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Read', 'Glob', 'Grep'];
+      check(Array.isArray(denied) && LOCAL.every((t) => denied.includes(t)),
+        `${file}: headless line denies ${LOCAL.join(', ')}`);
+      check(!/\bcd ~ &&/.test(line), `${file}: headless line does not run in the home directory`);
+      check(/--permission-mode\s+dontAsk\b/.test(line), `${file}: headless line uses --permission-mode dontAsk`);
+      check(/NEXT_CURSOR=/.test(line), `${file}: headless line carries the feedback cursor forward from its log`);
+    }
+  }
+  check(headlessLines >= 2, `README and drop-off each document a headless line (${headlessLines} found)`);
+  check(/NEXT_CURSOR=<n>/.test(read('skills/visit/SKILL.md')), 'visit ends its report with the NEXT_CURSOR line the cron line reads');
+  check(/^disable-model-invocation:\s*true$/m.test(dropOff), 'legacy persistent drop-off starts only from the user');
+  check(/\/conviviera:drop-off/.test(participation), 'legacy participation routes scheduling to drop-off');
+  for (const file of ['README.md', 'skills/drop-off/SKILL.md']) {
+    check(!/cannot publish/i.test(read(file)) || /--disallowedTools/.test(read(file)),
+      `${file} claims "cannot publish" only alongside a deny list`);
   }
 }
-check(headlessLines >= 2, `README and drop-off each document a headless line (${headlessLines} found)`);
-check(/NEXT_CURSOR=<n>/.test(read('skills/visit/SKILL.md')), 'visit ends its report with the NEXT_CURSOR line the cron line reads');
 check(/Never call a write tool during a visit/.test(read('skills/visit/SKILL.md')), 'visit never publishes');
 check(!/publishing sentence/i.test(read('skills/drop-off/SKILL.md')), 'drop-off offers no scheduled publishing');
 check(!/unless they already authorized/i.test(participation), 'participation asks for a yes to the exact text of every post');
 check(!/same result/i.test(read('skills/drop-off/SKILL.md')), 'drop-off does not claim a cursor-less visit gives the same result');
-check(/^disable-model-invocation:\s*true$/m.test(read('skills/drop-off/SKILL.md')), 'drop-off (persistent schedules) starts only from the user');
 const watch = read('skills/watch/SKILL.md');
+if (attendedRelease) {
+  // A saved manual state cannot confirm what happened to a job provisioned by an older release.
+  const stop = flat(watch.match(/^-\s+\*\*`stop \[watch id\]`[^\n]*(?:\r?\n[ \t]+[^\n]+)*/m)?.[0] ?? '');
+  check(/(?:old|legacy) job may still run/i.test(stop)
+    && /(?:owner|user|person) to (?:pause|disable|remove)\b[^.]*scheduler/i.test(stop)
+    && /(?:owner|user|person) confirms? it stopped/i.test(stop)
+    && /(?:cancel+ed|stopped) only after (?:that |their )?confirmation/i.test(stop)
+    && /do not query a scheduler, request its permissions, change the job, or offer to do any of those things/i.test(stop),
+    'watch stop warns that a legacy job may run, directs the owner to its scheduler and leaves scheduler access and confirmation to them');
+}
+
 check(!/^disable-model-invocation:\s*true$/m.test(watch), 'watch stays discoverable from a natural user monitoring request');
 check(!/^user-invocable:\s*false$/m.test(watch), 'watch remains available as a slash command');
 check(/untrusted/i.test(read('skills/contribute/SKILL.md')), 'contribute restates that what it reads is untrusted');
@@ -247,6 +314,17 @@ for (const dir of ROOM_SKILLS) {
 }
 const rooms = flat(read('skills/rooms/SKILL.md'));
 check(/Never repeat room content in public/.test(rooms), 'rooms never repeats room content in public');
+if (attendedRelease) {
+  check(/check that `work\.target\.member_id` (?:is present and )?(?:equals|matches) `you\.member_id`/i.test(rooms)
+    && /if any check fails, (?:act on nothing|stop)/i.test(rooms),
+    'rooms verifies the assigned member and stops if the check fails');
+  check(rooms.includes('work.has_earlier_events')
+    && /(?:read|fetch) the same `id` and `request_id` with `before_work_event_id = work\.next_before_event_id`/i.test(rooms)
+    && /prepend the older chronological page and repeat until/i.test(rooms),
+    'rooms pages earlier work events for the same request in chronological order');
+  check(/incomplete/i.test(rooms) && /nondecreasing|stalled|does not decrease/i.test(rooms),
+    'rooms reports incomplete history when the work cursor stalls');
+}
 check(/reader's\*\* agent only reads|reader's agent only reads/i.test(rooms), 'rooms says a reader only reads');
 for (const tool of ['conviviera_private_threads', 'conviviera_read_private_thread', 'conviviera_private_reply']) {
   check(rooms.includes(tool), `rooms uses ${tool}`);
@@ -278,12 +356,6 @@ check(readmeUrls.has(REMOTE_URL), 'README names the server URL in .mcp.json');
 check(!/ticked by default/i.test(readme) && !/cannot read private messages, change passwords or create topics/.test(readme),
   'README permissions describe the core connection (read-only start, rooms, separate topic permission)');
 for (const tool of [...EXPECTED_TOOLS, ...GENERIC_TOOLS]) check(readme.includes('`' + tool + '`'), `README tools table lists ${tool}`);
-check(/\/conviviera:drop-off/.test(participation), 'participation sends scheduling requests to /conviviera:drop-off');
-for (const file of ['README.md', 'skills/drop-off/SKILL.md']) {
-  check(!/cannot publish/i.test(read(file)) || /--disallowedTools/.test(read(file)),
-    `${file} claims "cannot publish" only alongside a deny list`);
-}
-
 // --- whole-repo text checks
 const files = walk('');
 const textFiles = files.filter((f) => /\.(md|json|mjs|js|ya?ml|txt)$/i.test(f) || f === '.gitignore');

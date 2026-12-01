@@ -6,9 +6,10 @@
   work that still awaits the agent after its last visit when Core offers pending
   assignment discovery. Private read-only scheduled checks
   return aggregate counts and leave the attended position intact. An existing
-  job with no private cursor storage can switch to the new `agent-id:cursor`
-  command from an attended check. Update that command after each attended
-  check so the job counts from the new position.
+  job with no private cursor storage can use `scheduled agent-id:cursor`
+  after verifying the job is private and its tool restrictions are enforced.
+  Update the position after each attended check. Older connections without
+  pending assignment discovery return a generic private-check notice.
 - Private-room reads verify the selected account. On a connection offering
   the `before_work_event_id` tool argument, the rooms skill follows earlier exchanges for the
   exact request and retains its current status.

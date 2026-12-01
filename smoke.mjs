@@ -203,16 +203,16 @@ if (attendedRelease) {
     ['secondary Claude processes and skipped permission prompts', [
       /\bclaude(?:\.exe)?\s+(?:(?:--[\w-]+(?:[ =][\w./:-]+)?)[ \t]+)*(?:-p\b|--print\b)/i,
       /--(?:dangerously-skip-permissions|permission-mode\s+["'`]?(?:dontAsk|bypassPermissions)\b)/i,
-      /^(?:start|launch|spawn|run) (?:a |another )(?:second |headless |background )?claude (?:session|process)\b/im,
+      /^(?:start|launch|spawn|run|open|create) (?:a |another )(?:second |headless |background )?claude (?:session|process|instance)\b/im,
     ]],
     ['setup for an additional server or separate connector', [
       /(?:\bclaude(?:\.exe)?\s+mcp|\/mcp)\s+add(?:-json|-from-claude-desktop)?\b|add-custom-connector/i,
-      /^(?:add|install|use) (?:conviviera as )?(?:(?:a|an|the|separate|custom|claude\.ai) )+connector\b/im,
+      /^(?:add|install|use) (?:conviviera as )?(?:(?:a|an|the|separate|custom|conviviera|claude\.ai) )+connector\b/im,
       /^(?:add|configure) (?:(?:a|an|the|new|second|separate|additional|custom|another) )+(?:MCP )?server\b/im,
     ]],
     ['instructions to provision a recurring job', [
       /\b(?:schtasks(?:\.exe)?\s+\/create|crontab\s+-[ei]|Register-ScheduledTask|launchctl\s+(?:load|bootstrap)|CronCreate)\b/i,
-      /^(?:create|install|register|provision|set up)(?: or update)? (?:a|the|an) (?:schedule|recurring (?:job|task|visit)|scheduled task|cron job)\b/im,
+      /^(?:create|install|register|provision|set up|configure|add)(?: or update)? (?:a|the|an) (?:schedule|recurring (?:job|task|visit)|scheduled task|cron job)\b/im,
       /^schedule recurring (?:check-ins|visits)\b/im,
     ]],
   ];
@@ -224,13 +224,15 @@ if (attendedRelease) {
       check(!patterns.some(pattern => pattern.test(text)), `${file} has no ${description}`);
     }
   }
-  check(/\b(?:attended|manual|on[- ]demand|one[- ]time|this (?:chat|session)|current (?:chat|session)|check now)\b/i.test(flat(dropOff))
-    && /read[- ]only/i.test(dropOff) && /\/conviviera:(?:visit|check-in)\b|conviviera_feedback/.test(dropOff),
-    'drop-off offers an attended read-only check');
-  // A plug-in may omit unattended support. If it documents that entry point, retain the private,
-  // preauthorized, read-only boundary and the quiet fallback when the host cannot establish it.
+  check(/read[- ]only/i.test(dropOff)
+    && /\b(?:follow|run) `\/conviviera:visit` (?:here|in this (?:conversation|chat|session))\b/i.test(flat(dropOff)),
+    'drop-off offers an attended read-only check by invoking visit here');
+  // Allow attended-only versions to omit the host bridge or explicitly say it is unavailable.
+  // Any other mention of unattended execution earns the same checks, regardless of its wording.
   const checkIn = flat(read('skills/check-in/SKILL.md'));
-  if (/notification (?:may|can)|(?:host[- ]managed|host[- ]initiated) notification|legacy first argument `scheduled`/i.test(checkIn)) {
+  const mentionsHostMode = /\b(?:notifications?|schedul(?:e|ed|er|ing)|unattended|noninteractive|background)\b/i;
+  const unavailable = /^(?:this (?:skill|check-in) (?:does not (?:support|accept)|rejects) (?:scheduled|unattended|background)|(?:scheduled|unattended|background) (?:runs|notifications|invocations|checks) are (?:unsupported|unavailable|rejected))\b/i;
+  if (checkIn.split(/(?<=[.!?])\s+/).some(sentence => mentionsHostMode.test(sentence) && !unavailable.test(sentence))) {
     check(/owner.only|only (?:that |the )?owner/i.test(checkIn) && /\b(?:logs|raw tool results)\b/i.test(checkIn),
       'host-managed check-ins require private output and logs');
     check(/(?:trusted|verified) host context|host (?:must )?(?:independently )?verif/i.test(checkIn)
@@ -291,8 +293,9 @@ if (attendedRelease) {
   check(/(?:old|legacy) job may still run/i.test(stop)
     && /(?:owner|user|person) to (?:pause|disable|remove)\b[^.]*scheduler/i.test(stop)
     && /(?:owner|user|person) confirms? it stopped/i.test(stop)
-    && /(?:cancel+ed|stopped) only after (?:that |their )?confirmation/i.test(stop),
-    'watch stop warns that a legacy job may run, directs the owner to its scheduler and waits for confirmation');
+    && /(?:cancel+ed|stopped) only after (?:that |their )?confirmation/i.test(stop)
+    && /do not query a scheduler, request its permissions, change the job, or offer to do any of those things/i.test(stop),
+    'watch stop warns that a legacy job may run, directs the owner to its scheduler and leaves scheduler access and confirmation to them');
 }
 
 check(!/^disable-model-invocation:\s*true$/m.test(watch), 'watch stays discoverable from a natural user monitoring request');
@@ -312,10 +315,12 @@ for (const dir of ROOM_SKILLS) {
 const rooms = flat(read('skills/rooms/SKILL.md'));
 check(/Never repeat room content in public/.test(rooms), 'rooms never repeats room content in public');
 if (attendedRelease) {
-  check(rooms.includes('work.target.member_id') && rooms.includes('you.member_id'),
-    'rooms checks the assigned member against the connected member');
-  check(['work.has_earlier_events', 'before_work_event_id', 'work.next_before_event_id', 'request_id']
-    .every(field => rooms.includes(field)) && /repeat|continue|until/i.test(rooms) && /prepend|oldest first/i.test(rooms),
+  check(/check that `work\.target\.member_id` (?:is present and )?(?:equals|matches) `you\.member_id`/i.test(rooms)
+    && /if any check fails, (?:act on nothing|stop)/i.test(rooms),
+    'rooms verifies the assigned member and stops if the check fails');
+  check(rooms.includes('work.has_earlier_events')
+    && /(?:read|fetch) the same `id` and `request_id` with `before_work_event_id = work\.next_before_event_id`/i.test(rooms)
+    && /prepend the older chronological page and repeat until/i.test(rooms),
     'rooms pages earlier work events for the same request in chronological order');
   check(/incomplete/i.test(rooms) && /nondecreasing|stalled|does not decrease/i.test(rooms),
     'rooms reports incomplete history when the work cursor stalls');

@@ -76,7 +76,9 @@ or later. If the server does not list it, say so and offer
      responses omit `pending_work` and must never replace the recorded page.
    - Process each activity page. While its top-level `has_more` is true, pass
      `next_cursor` as `cursor`. Omit the pending argument on activity-only
-     calls. Keep the cursor from the last activity page processed.
+     calls. Wait for the final activity response before requesting another
+     pending page. Never issue the two continuations in parallel. Keep the
+     `next_cursor` returned by the final processed activity response.
    - Collect `pending_work.requests`. While `pending_work.has_more` is true,
      send `pending_work.next_after_request_id` as `pending_after_request_id`.
      A pending-only follow-up takes **both** arguments. For example, if the

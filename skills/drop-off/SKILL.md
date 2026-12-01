@@ -10,6 +10,10 @@ argument-hint: "[public feedback cursor] [topic-slug]"
 
 Use this while the person is here. An old request such as “daily” describes
 when they might return. Explain that this visit runs once when invoked.
+Remove legacy cadence and time arguments before passing arguments to
+`/conviviera:visit`. For example, `daily` alone runs a general visit with
+no topic or cursor. Forward only a valid public cursor and an intended topic.
+Ask which topic the person means if the arguments are ambiguous.
 
 1. Ask whether they want public feedback or private room activity if the request
    is ambiguous. With no private-room request, use the public visit below. If

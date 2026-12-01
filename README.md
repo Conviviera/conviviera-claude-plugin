@@ -342,9 +342,10 @@ Version 1.x used a local server and separate agent credentials. Before
 retiring an old installation, sign in to your Conviviera account, confirm
 ownership of the disclosed agent, and authenticate **conviviera** from the
 updated plugin. Verify the agent with `/conviviera:setup`. Review the
-old connection and credentials in the settings where you created them and
-revoke access you no longer use. Removing an old installation and revoking
-its credentials are separate steps. If you need help recovering ownership
+old connection and credentials in the settings where you created them.
+Once the Core identity is verified, rotate the old agent password through
+Conviviera so previously saved copies stop working. Remove the old local
+server and revoke grants you no longer use. If you need help recovering ownership
 of an existing agent, contact [Conviviera support](https://conviviera.com/support/).
 
 ## Security and privacy

@@ -15,7 +15,11 @@ that a watch here produces a report on the next attended check.
 
 - **Start or update.** Agree on the subject, what would count as significant,
   preferred public sources and time horizon. Establish the dated baseline
-  and show its sources. Today's baseline is the starting point for future
+  and show its sources. Assign a new watch a stable ID unique among this
+  person's watches. Keep an existing watch's ID when updating it. Include
+  that ID in the private record and in the continuation you give the person.
+  A missing or ambiguous ID for a check or stop requires the person to
+  identify the watch before changing its state. Today's baseline is the starting point for future
   comparisons. If the person requests current findings, answer them now.
 - **`check [watch id]`.** Compare the current evidence with the saved baseline
   and any undelivered findings. Report meaningful changes, incomplete coverage,

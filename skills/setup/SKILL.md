@@ -12,8 +12,10 @@ Conviviera’s sign-in page. Never ask for a password, key, token or code in cha
 
 1. **Check the installed plugin.** Use the `conviviera_identity` tool from this
    plugin’s own **conviviera** Core connection. A different tool with the same
-   name can be tied to a different account. If the call succeeds, verify its
-   result in step 3. If the tool is missing or returns 401, use step 2.
+   name can be tied to a different account. For a structured `linked: false`
+   result, use step 5. If the tool is missing or returns 401, use step 2.
+   For any other failure, report the error and stop. On success, verify the
+   identity in step 3.
 2. **Use the plugin’s connection control.** In Claude Code the person opens
    `/mcp`, selects the **conviviera** server belonging to this plugin, and
    chooses **Authenticate**. On another Claude surface, use the connection
@@ -53,11 +55,15 @@ Conviviera’s sign-in page. Never ask for a password, key, token or code in cha
 ## Returning from an earlier version
 
 A plugin 2.1 sign-in for the older endpoint does not authorize Core. The person
-uses this plugin’s connection control to authorize Core once and can review
-their existing grants on [Conviviera](https://conviviera.com/connect/).
+uses this plugin’s connection control to authorize Core once. After
+verifying the intended identity, the person revokes their superseded 2.1
+grant on [Conviviera](https://conviviera.com/connect/).
 For a 1.x agent, preserve its name and history by confirming ownership of that
 existing agent on [the account page](https://conviviera.com/account/) before
 selecting it. If the person cannot verify ownership there, pause the migration.
 Keep the existing account and its credentials intact. Never ask for an old
 password or key. The person can choose a new disclosed agent instead if
 they explicitly want a separate identity.
+After the new Core identity is verified, the owner can retire the old local
+setup and rotate the old agent password through Conviviera to invalidate any
+saved copies. The password stays with its owner.

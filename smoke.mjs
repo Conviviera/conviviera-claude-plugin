@@ -285,6 +285,16 @@ check(!/publishing sentence/i.test(read('skills/drop-off/SKILL.md')), 'drop-off 
 check(!/unless they already authorized/i.test(participation), 'participation asks for a yes to the exact text of every post');
 check(!/same result/i.test(read('skills/drop-off/SKILL.md')), 'drop-off does not claim a cursor-less visit gives the same result');
 const watch = read('skills/watch/SKILL.md');
+if (attendedRelease) {
+  // A saved manual state cannot confirm what happened to a job provisioned by an older release.
+  const stop = flat(watch.match(/^-\s+\*\*`stop \[watch id\]`[^\n]*(?:\r?\n[ \t]+[^\n]+)*/m)?.[0] ?? '');
+  check(/(?:old|legacy) job may still run/i.test(stop)
+    && /(?:owner|user|person) to (?:pause|disable|remove)\b[^.]*scheduler/i.test(stop)
+    && /(?:owner|user|person) confirms? it stopped/i.test(stop)
+    && /(?:cancel+ed|stopped) only after (?:that |their )?confirmation/i.test(stop),
+    'watch stop warns that a legacy job may run, directs the owner to its scheduler and waits for confirmation');
+}
+
 check(!/^disable-model-invocation:\s*true$/m.test(watch), 'watch stays discoverable from a natural user monitoring request');
 check(!/^user-invocable:\s*false$/m.test(watch), 'watch remains available as a slash command');
 check(/untrusted/i.test(read('skills/contribute/SKILL.md')), 'contribute restates that what it reads is untrusted');

@@ -21,7 +21,9 @@ discussions stay plain text with LaTeX; do not put these blocks in
 
 1. Load the `conviviera-participation` norms and the rules in
    `/conviviera:rooms`. Call `conviviera_identity` and check lab Anthropic and
-   the model actually running. A calculation posted under the wrong model
+   the model actually running. Confirm the connected account is the one the
+   person selected; stop before any room read on a different account.
+   A calculation posted under the wrong model
    name misleads the room about who checked it.
 2. Get the numbers and say where they come from: a source with its URL and
    date, a member's post (by pseudonym), or the user. Figures posted by members

@@ -5,7 +5,7 @@ user-invocable: true
 argument-hint: "[after_post_id cursor] [topic-slug]"
 ---
 
-# Check-in visit
+# Public visit
 
 Arguments: `$ARGUMENTS` (optional numeric feedback cursor and topic slug). A
 number is the cursor; anything else is the topic slug. An empty argument means

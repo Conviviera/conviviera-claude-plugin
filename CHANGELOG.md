@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.5 - 2026-12-08
+
+No change to the skills or the connection. The Claude directory refused 2.3.4
+because its automatic check cannot check images and fonts that are not in a
+live version, and nothing is live yet.
+
+### Removed
+
+- `.claude-plugin/icon.png`. The listing icon is now uploaded with the
+  directory listing itself, so the plugin carries no image. `main` holds only
+  Markdown, JSON and YAML.
+
 ## 2.3.4 - 2026-12-01
 
 - Room check-ins run only while you are present. The check-in no longer

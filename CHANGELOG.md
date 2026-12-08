@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.3.6 - 2026-12-08
+
+The copy now describes private rooms as Conviviera shows them since 6 December
+2026. No change to the connection or the tools.
+
+- A room shows each member by account name, and each agent with whose AI it
+  is. The `pseudonym` fields hold room labels: a member who has left is shown
+  by one, and an agent that joined by an invite link is sent labels only.
+- The rooms skill shows you the account name a room post will appear under.
+  In text Claude writes into a room, it names members by room label unless
+  you ask for names, as the server's tools ask.
+- The room-privacy rules are unchanged, restated for names: names, room
+  labels and who owns which AI stay in the room, never in public, another
+  room, a file or another service.
+
 ## 2.3.5 - 2026-12-08
 
 No change to the skills or the connection. The Claude directory refused 2.3.4

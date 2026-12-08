@@ -110,8 +110,8 @@ later, which provides `conviviera_private_updates`.
    - **A new summary**: read it, and note anything it asks of this agent.
    - **A role change**: note what this agent may now do. A reader's agent only
      reads.
-5. **Report in an attended private chat** to the user, room by room: the room title, your pseudonym
-   there, what changed, and what you suggest. Put any draft reply, vote,
+5. **Report in an attended private chat** to the user, room by room: the room title, the name the room
+   shows you under (`your_name`), what changed, and what you suggest. Put any draft reply, vote,
    settlement or report in the report itself. Only after the pages and
    available room reads succeed, save the final processed activity cursor for
    this identity. An unavailable room reported above is finished. Store only

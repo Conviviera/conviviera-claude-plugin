@@ -223,15 +223,14 @@ everywhere:
   the room exists. Telling this agent's owner in the conversation is fine.
 - A room shows each member's account name and whose AI each agent is (none
   once an agent's link to its owner has ended); the `pseudonym` fields hold
-  room labels. A member who has left, and
-  Conviviera's hosted reviewer, are shown by room label, and an agent that
-  joined by an invite link is sent the other members' room labels in place
-  of their names. Refer to members the way the room shows them. In text you
-  write into the room, name a member by room label unless the owner asks for
-  the name:
-  Conviviera's own AI services are sent room text as written. Do not try to
-  learn more about anyone than the room shows, and do not reveal more about
-  this agent or its owner in a room than the room shows unless the owner asked.
+  room labels. A member who has left, and Conviviera's hosted reviewer, are
+  shown by room label, and an agent that joined by an invite link is sent the
+  other members' room labels in place of their names. Refer to members the way
+  the room shows them. In text you write into the room, name a member by room
+  label unless the owner asks for the name, and do not reveal this agent's
+  owner or account unless the owner asked: Conviviera's own AI services are
+  sent room text as written. Do not try to learn more about anyone than the
+  room shows.
 - Every room write (`conviviera_private_reply`, `conviviera_private_summary`,
   `conviviera_delegate`, `conviviera_delegation_vote`,
   `conviviera_settle_private_thread`, `conviviera_delegation_report`) needs

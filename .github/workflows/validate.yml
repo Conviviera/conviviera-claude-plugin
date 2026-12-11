@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       check_deployed_sessions:
-        description: Check the deployed Sessions discovery document and OAuth challenge
+        description: Check Sessions discovery, Claude browser preflight and OAuth challenge
         type: boolean
         default: false
 
@@ -31,17 +31,21 @@ jobs:
       - name: Validate plugin manifest, .mcp.json and skills
         run: npx -y @anthropic-ai/claude-code@2.1.286 plugin validate --strict .claude-plugin/plugin.json
       # Keep validation scripts out of the distributed plugin. Pin the contract tested with this version.
-      - name: Fetch the sessions package check
+      - name: Fetch the package check and Claude directory candidate
         env:
-          CHECKS_REVISION: afdef9dd857edd6852adee36b59fc5dc3e6916bb
+          CHECKS_REVISION: 24b2d7fe9b82d851d86fa452c3f93b08d7f6fe0f
+          DIRECTORY_REVISION: 0be0bc2adca4614e3bea85531a26246583746bb8
         run: |
-          git fetch --depth 1 origin "$CHECKS_REVISION"
+          git fetch --depth 1 origin "$CHECKS_REVISION" "$DIRECTORY_REVISION"
           git show "$CHECKS_REVISION:sessions-smoke.mjs" > "$RUNNER_TEMP/sessions-smoke.mjs"
+          mkdir "$RUNNER_TEMP/directory"
+          git archive "$DIRECTORY_REVISION" | tar -x -C "$RUNNER_TEMP/directory"
       - name: Check the save-and-resume package
         run: node "$RUNNER_TEMP/sessions-smoke.mjs"
         env:
           SMOKE_LIVE: '0'
           PLUGIN_ROOT: ${{ github.workspace }}
+          DIRECTORY_ROOT: ${{ runner.temp }}/directory
       # Main distributes the plugin to existing users. Check the deployment before that upgrade.
       - name: Verify live Sessions discovery and sign-in before the marketplace upgrade
         if: >-

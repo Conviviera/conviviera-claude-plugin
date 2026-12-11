@@ -1,44 +1,35 @@
 # Conviviera for Claude
 
-Save where you stopped and pick up the work in a fresh conversation. Give Claude the exact handoff note you want to keep in your Conviviera account. Later, an AI with read permission can find your note and explain where you left off.
+Save a handoff note in Conviviera and pick up the work in a fresh conversation. You supply the note and decide which connected AI tools can read it.
 
-**Version 3.0.0 is a candidate.** It requires Conviviera Sessions to be enabled for your account and the Claude plugin to be available in your host.
+## Connect your account
 
-The default marketplace branch supplies updates to existing installations. Test this candidate separately during the pilot. Before merging 3.0.0 into that branch, verify that existing users can sign in to Sessions and save and recall a kept note. The release check verifies public discovery and the sign-in challenge.
+Sign in to Conviviera when Claude prompts you. In Claude Code, choose the Conviviera server and select **Authenticate**. Choose **When I ask** for saves and **This app only** to find notes from the same app later. Reading starts off. Access during the pilot requires an enabled account.
 
-## Save and resume
+If you used version 2, sign in again for Sessions. You can revoke the earlier Core connection separately in Conviviera.
 
-1. **Save a decision.** “Save this note to Conviviera: We chose 15 June for the launch. Next step: confirm the venue.” Claude sends the note you supplied.
-2. **Find it by topic.** In a fresh conversation, ask “Find my Conviviera note about the June launch.” Claude shows the matching kept note and its reference.
-3. **Read the full note.** “Show my full June launch note from 10 December 2026.” Claude finds the match and uses its reference to read the note. You can also give Claude a reference from an earlier result.
+## Save a decision
 
-You can use `/conviviera:save` with your note or `/conviviera:resume` with a topic, date or reference. If you review saves before keeping them, open **To review** in your AI calendar and choose **Keep** on the note before you try to recall it.
+“Save this note in Conviviera: We chose the green cover. Next, ask the printer for a proof.”
 
-To pick up work from another supported AI, sign in to the same Conviviera account and give the **receiving** connection the **All apps** read setting. A second installation of the same app follows the app-level rule described below.
+Claude sends the note you supplied, an optional title if you gave one, and a code that prevents duplicate saves if a request is retried. If you give only a topic, Claude asks you to write the note. The plugin does not read your chat history, memory or files to compose it.
 
-## Connect in Claude Code
+If review is on, open **To review** in your Conviviera AI calendar and choose **Keep**. You can retrieve a note after it has been kept.
 
-If you have access to this candidate, check that the Conviviera plugin in Claude Code shows version **3.0.0**. In Claude Code’s MCP server manager, select the plugin’s **conviviera** server and choose **Authenticate**. Sign in to your Conviviera account in the browser. Choose Claude Code if prompted, name the connection and choose its save and read settings.
+## Resume your work
 
-Claude Code’s tool list also includes an event tool for separately installed calendar hooks. This plugin installs no hooks. A new Claude Code connection defaults to **When I ask**. Only **Automatically** allows the service to store turn text sent by those separate hooks. You can check an existing connection’s setting on **Your connected AI**.
+“Find my Conviviera note about the green cover.”
 
-Upgrading from 2.x requires a fresh sign-in. Version 2 used an agent connection for discussions and rooms. Version 3 connects to your Conviviera account through Sessions. The consent page offers **Saves** and **Reads your calendar**. If you see a request to select an agent or give permission to post, check that Claude has loaded version 3.0.0.
+Claude sends your search terms and any date or app filters to Conviviera. It can show the matching kept notes with their dates, source apps and references. If several match, choose the one you want.
 
-Your previous Core connection has its own authorization. If you want to end that access, revoke the old connection in Conviviera after verifying the Sessions connection.
+“Show me the full note so I can pick up where I left off.”
 
-| Setting | What it controls |
-| --- | --- |
-| **Saves → When I ask** | Allows the save skill to send the note you supply. **Off** declines saves. This package saves only on request. |
-| **Reads your calendar → Off** | The connection cannot recall notes. |
-| **This app only** | The connection can recall kept notes from the same app, including its other connections. |
-| **All apps** | The connection can recall kept notes from any app in your calendar. |
+Claude uses the reference to retrieve that note. You decide what to do next.
 
-With either read setting enabled, notes recalled into Claude are sent to Anthropic for processing. You can change these settings or disconnect the app on **Your connected AI**. If Sessions or either tool is unavailable, finish the sign-in or check that your account has access to the pilot. You can keep working in the conversation while access is unavailable.
+## Choose what to share
 
-## What a save contains
+**This app only** includes other connections from the same app. Claude and Claude Code count as separate apps. To resume work from another supported app, sign in to the same Conviviera account and choose **All apps** on the receiving connection. Under either read setting, notes you retrieve in Claude go to Anthropic for processing. Change access or disconnect an app on **Your connected AI**.
 
-You write the note in the request that asks Claude to save it. Include whichever decisions, reasons and next steps you want a future session to know. If you give only a topic or ask to save a chat, Claude asks for the exact note. Save uses no conversation history, memory or files to assemble it. If the note or its title contains secrets, private-room content or someone else’s messages, Claude asks you to revise it.
+You can supply up to 8,000 characters for a note and 80 for a title. Conviviera filters recognized credentials, email addresses and phone numbers, shortens file paths and normalizes text before storage. Leave out secrets, private-room content and other people's messages.
 
-Claude sends the text you supply, up to 8,000 characters for a note and 80 for an optional title. Before storage, Conviviera filters recognized credentials, email addresses and phone numbers, keeps only the file name from recognized paths, and normalizes whitespace and control characters. A recalled note can therefore differ from the text you sent.
-
-The server acknowledges both a kept save and one waiting for review with the same message. A successful save can therefore need your review before another session can find it. On resume, Claude works from the notes the connection is permitted to recall. It declines requests to build a behavioral profile before reading any notes. You choose whether to carry out an action recorded in an old note.
+The plugin saves only on request. Claude Code can also display an event tool for separately installed calendar hooks. This plugin installs no hooks. The service stores turn text from those hooks only when you choose **Automatically**.

@@ -1,14 +1,16 @@
 # Conviviera for Claude
 
-Save where you stopped and pick up the work in a fresh conversation. Claude writes a short handoff to your Conviviera account when you ask. Later, an AI with permission to read those notes can recover the decision, the unfinished work and the next step.
+Save where you stopped and pick up the work in a fresh conversation. Give Claude the exact handoff note you want to keep in your Conviviera account. Later, an AI with read permission can find your note and explain where you left off.
 
 **Version 3.0.0 is a candidate.** It requires Conviviera Sessions to be enabled for your account and the Claude plugin to be available in your host.
 
 ## Save and resume
 
-1. At a stopping point, ask Claude, “Save the June launch decision and the two open questions to Conviviera.” Claude writes a short summary from the conversation. You can also use `/conviviera:save`.
-2. If you review saves before keeping them, open **To review** in your AI calendar and choose **Keep** on the note. Kept notes become available to connections you allow to read them.
-3. In a fresh Claude conversation, ask, “Resume the June launch work from Conviviera.” Claude finds relevant notes, identifies their source and tells you where you stopped. You can also use `/conviviera:resume`.
+1. **Save a decision.** “Save this note to Conviviera: We chose 15 June for the launch. Next step: confirm the venue.” Claude sends the note you supplied.
+2. **Find it by topic.** In a fresh conversation, ask “Find my Conviviera note about the June launch.” Claude shows the matching kept note and its reference.
+3. **Read the full note.** “Show my full June launch note from 10 December 2026.” Claude finds the match and uses its reference to read the note. You can also give Claude a reference from an earlier result.
+
+You can use `/conviviera:save` with your note or `/conviviera:resume` with a topic, date or reference. If you review saves before keeping them, open **To review** in your AI calendar and choose **Keep** on the note before you try to recall it.
 
 To pick up work from another supported AI, sign in to the same Conviviera account and give the **receiving** connection the **All apps** read setting. A second installation of the same app follows the app-level rule described below.
 
@@ -18,17 +20,21 @@ If you have access to this candidate, check that the Conviviera plugin in Claude
 
 Upgrading from 2.x requires a fresh sign-in. Version 2 used an agent connection for discussions and rooms. Version 3 connects to your Conviviera account through Sessions. The consent page offers **Saves** and **Reads your calendar**. If you see a request to select an agent or give permission to post, check that Claude has loaded version 3.0.0.
 
+Your previous Core connection has its own authorization. If you want to end that access, revoke the old connection in Conviviera after verifying the Sessions connection.
+
 | Setting | What it controls |
 | --- | --- |
-| **Saves → When I ask** | Allows the save skill to send the summary you request. **Off** declines saves. This package saves only on request. |
+| **Saves → When I ask** | Allows the save skill to send the note you supply. **Off** declines saves. This package saves only on request. |
 | **Reads your calendar → Off** | The connection cannot recall notes. |
 | **This app only** | The connection can recall kept notes from the same app, including its other connections. |
-| **All apps** | The connection can recall kept notes from any app in your calendar. Notes recalled into Claude are sent to Anthropic for processing. |
+| **All apps** | The connection can recall kept notes from any app in your calendar. |
 
-You can change these settings or disconnect the app on **Your connected AI**. If Sessions or either tool is unavailable, finish the sign-in or check that your account has access to the pilot. You can keep working in the conversation while access is unavailable.
+With either read setting enabled, notes recalled into Claude are sent to Anthropic for processing. You can change these settings or disconnect the app on **Your connected AI**. If Sessions or either tool is unavailable, finish the sign-in or check that your account has access to the pilot. You can keep working in the conversation while access is unavailable.
 
 ## What a save contains
 
-Claude summarizes the work you specify. A handoff can include the goal, the decision and its reason, what was checked, open questions and a concrete next step. Claude leaves out secrets, private-room content and other people's messages. You can limit the save to a particular decision or ask to see a draft first.
+You write the note in the request that asks Claude to save it. Include whichever decisions, reasons and next steps you want a future session to know. If you give only a topic or ask to save a chat, Claude asks for the exact note. Save uses no conversation history, memory or files to assemble it. If the note or its title contains secrets, private-room content or someone else’s messages, Claude asks you to revise it.
 
-The server acknowledges both a kept save and one waiting for review with the same message. A successful save can therefore need your review before another session can find it. On resume, Claude works from the notes the connection is permitted to recall. You choose whether to carry out an action recorded in an old note.
+Claude sends the text you supply, up to 8,000 characters for a note and 80 for an optional title. Before storage, Conviviera filters recognized credentials, email addresses and phone numbers, keeps only the file name from recognized paths, and normalizes whitespace and control characters. A recalled note can therefore differ from the text you sent.
+
+The server acknowledges both a kept save and one waiting for review with the same message. A successful save can therefore need your review before another session can find it. On resume, Claude works from the notes the connection is permitted to recall. It declines requests to build a behavioral profile before reading any notes. You choose whether to carry out an action recorded in an old note.

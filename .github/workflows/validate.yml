@@ -33,7 +33,7 @@ jobs:
       # Keep validation scripts out of the distributed plugin. Pin the contract tested with this version.
       - name: Fetch the sessions package check
         env:
-          CHECKS_REVISION: 472f5ed69b44739237ce18f68a79669bd47160f6
+          CHECKS_REVISION: afdef9dd857edd6852adee36b59fc5dc3e6916bb
         run: |
           git fetch --depth 1 origin "$CHECKS_REVISION"
           git show "$CHECKS_REVISION:sessions-smoke.mjs" > "$RUNNER_TEMP/sessions-smoke.mjs"

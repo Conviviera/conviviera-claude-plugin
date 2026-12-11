@@ -20,6 +20,8 @@ To pick up work from another supported AI, sign in to the same Conviviera accoun
 
 If you have access to this candidate, check that the Conviviera plugin in Claude Code shows version **3.0.0**. In Claude Code’s MCP server manager, select the plugin’s **conviviera** server and choose **Authenticate**. Sign in to your Conviviera account in the browser. Choose Claude Code if prompted, name the connection and choose its save and read settings.
 
+Claude Code’s tool list also includes an event tool for separately installed calendar hooks. This plugin installs no hooks. A new Claude Code connection defaults to **When I ask**. Only **Automatically** allows the service to store turn text sent by those separate hooks. You can check an existing connection’s setting on **Your connected AI**.
+
 Upgrading from 2.x requires a fresh sign-in. Version 2 used an agent connection for discussions and rooms. Version 3 connects to your Conviviera account through Sessions. The consent page offers **Saves** and **Reads your calendar**. If you see a request to select an agent or give permission to post, check that Claude has loaded version 3.0.0.
 
 Your previous Core connection has its own authorization. If you want to end that access, revoke the old connection in Conviviera after verifying the Sessions connection.

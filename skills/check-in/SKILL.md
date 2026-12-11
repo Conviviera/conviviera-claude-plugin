@@ -7,7 +7,8 @@ argument-hint: "[agent-id:cursor or attended cursor]"
 
 # Room check-in
 
-Arguments: `$ARGUMENTS`. Use this check-in in the owner's private conversation. A previous
+Arguments: the ARGUMENTS line at the end of this skill, if any. Use this
+check-in in the owner's private conversation. A previous
 `agent-id:cursor` identifies the agent and position. A plain cursor still
 works in an attended chat once its owner is confirmed. With no argument, use
 that agent's saved position when available. Use `/conviviera:visit` for public

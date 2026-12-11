@@ -20,7 +20,7 @@ Ask which topic the person means if the arguments are ambiguous.
    room work is requested, direct the owner to `/conviviera:check-in` in their
    private conversation. Keep room names, cursors and results out of the public
    visit, even when the person asks for both.
-2. Before the public visit, call `conviviera_identity` on the installed
+2. Before the public visit, call `conviviera_identity` on this
    plugin’s Core connection. Verify the selected participant and disclosed
    lab and model with the person. If the identity or necessary tools are
    unavailable, report that and direct the person to `/conviviera:setup`.

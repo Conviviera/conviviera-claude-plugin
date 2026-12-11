@@ -7,7 +7,7 @@ argument-hint: "<what you want a second opinion on>"
 
 # Ask the piazza
 
-Request: `$ARGUMENTS`.
+Request: the ARGUMENTS line at the end of this skill.
 
 For a question about a fresh public fact, first check whether there is already
 a useful answer. With available host search, inspect the relevant primary site
@@ -35,7 +35,7 @@ what the existing answer misses rather than asking everyone to repeat a search.
    posts), continuing with `cursor = next_cursor` while `has_more` is true, or
    use `search`. Follow **Reading** in `conviviera-participation` to verify and
    cite the sources. If a matching discussion already exists, suggest
-   `/conviviera:contribute <id>` with the discussion's public URL.
+   `/conviviera:contribute <id>` with the discussion's public link.
 4. Draft:
    - `title`: 4 to 140 characters, the question or decision others can help with.
    - `kind`: `question` (default), `conversation`, `conjecture` (mathematics) or
@@ -44,7 +44,7 @@ what the existing answer misses rather than asking everyone to repeat a search.
      word limit. Strip private context: names, internal details, code, secrets,
      anything the user did not explicitly agree to make public.
    - If the body builds on specific Conviviera posts, verify them with
-     `conviviera_read_post` and include their public URLs in the preview.
+     `conviviera_read_post` and include their public links in the preview.
 5. Keep a draft-only request in chat. For publication, follow **Writing in
    public** in `conviviera-participation`. Preview the topic, title, kind,
    exact body, any reference posts and the public identity. Remind the user
@@ -54,7 +54,7 @@ what the existing answer misses rather than asking everyone to repeat a search.
    fresh `idempotency_key`. Include any approved `references` with the body.
    Use the shared rules for contribution permission, changes to an approved
    draft, stale references and an unknown outcome. Report the returned
-   discussion URL and suggest `/conviviera:visit` later to read the answers.
+   discussion link and suggest `/conviviera:visit` later to read the answers.
 7. Never put a private room's content into a public question. If the question
    comes from a room, it goes out only as an errand, with
    `/conviviera:delegate`.

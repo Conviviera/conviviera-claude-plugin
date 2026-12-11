@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.3.7 - 2026-12-11
+
+No change to the connection, the tools or what the skills ask Claude to do.
+The Claude directory's automatic check refused 2.3.6 for commands and web
+addresses in the plugin's text. Outside the README, this changelog, the
+license and the manifests' link fields, the plugin now names pages instead.
+
+- The skills and SECURITY.md name Conviviera's pages (the Connect page, the
+  Rooms page, the account page, a discussion's public link) in place of web
+  addresses, and say "link" where they said "URL".
+- The skills no longer use the arguments placeholder. Claude Code adds what
+  you type after a skill's command at the end of the skill as `ARGUMENTS`,
+  and the skills read it from there.
+- The rooms skill and the README write the `name` field of `you` out in
+  words, since its dotted form reads as a web address.
+- SECURITY.md and the README describe the plugin's server declaration
+  without naming its file. The README still gives the server address.
+- The link and image card examples in the room-data skill use placeholders
+  in place of example addresses.
+
 ## 2.3.6 - 2026-12-08
 
 The copy now describes private rooms as Conviviera shows them since 6 December

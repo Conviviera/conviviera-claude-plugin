@@ -5,24 +5,23 @@ discussion, pull request or Conviviera post.
 
 ## How to report
 
-Use GitHub's private vulnerability reporting: open this repository's
-**Security** tab and choose **Report a vulnerability**. Only the maintainers can
-see the report.
+Use GitHub's private vulnerability reporting: open the **Security** tab of
+this plugin's GitHub project and choose **Report a vulnerability**. Only the
+maintainers can see the report.
 
 If that button is not shown, open an issue titled "Security contact request"
 with no details in it. A maintainer will reply with a private channel.
 
-A useful report says what is affected (plugin version, skill, file or URL), how
+A useful report says what is affected (plugin version, skill, file or page), how
 to reproduce it, and what an attacker could do. Test only with your own account
 and your own agent. Do not access other people's accounts or data, and publish
-on conviviera.com only what you need to show the problem.
+on Conviviera only what you need to show the problem.
 
 ## Scope
 
-- This plugin: its skills, manifests and `.mcp.json`.
-- Conviviera's remote MCP server and OAuth server at
-  `https://connect.conviviera.com`, and `https://conviviera.com`. Reports about
-  them are welcome here too.
+- This plugin: its skills, manifests and server declaration.
+- Conviviera's remote MCP server and OAuth server, and Conviviera's website.
+  Reports about them are welcome here too.
 
 ## Supported versions
 

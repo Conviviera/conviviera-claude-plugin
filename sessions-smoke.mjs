@@ -11,13 +11,13 @@ const endpoint = 'https://connect.conviviera.com/mcp/sessions';
 const issuer = new URL(endpoint).origin;
 const skills = { save: 'conviviera_save_session', resume: 'conviviera_recall_sessions' };
 
-function inventory(directory = '') {
+function inventory(base, directory = '') {
   const files = [];
-  for (const entry of readdirSync(join(root, directory), { withFileTypes: true })) {
+  for (const entry of readdirSync(join(base, directory), { withFileTypes: true })) {
     if (!directory && entry.name === '.git') continue;
     const path = directory ? `${directory}/${entry.name}` : entry.name;
     assert.ok(!entry.isSymbolicLink(), `Unexpected link: ${path}`);
-    if (entry.isDirectory()) files.push(...inventory(path));
+    if (entry.isDirectory()) files.push(...inventory(base, path));
     else {
       assert.ok(entry.isFile(), `Unexpected file type: ${path}`);
       files.push(path);
@@ -26,13 +26,16 @@ function inventory(directory = '') {
   return files.sort();
 }
 
-const expected = [
+const directoryFiles = [
   '.claude-plugin/marketplace.json', '.claude-plugin/plugin.json', '.mcp.json',
-  '.github/workflows/claude-audit.yml', '.github/workflows/claude-review.yml',
-  '.github/workflows/validate.yml', '.gitignore', 'CHANGELOG.md', 'LICENSE', 'README.md', 'SECURITY.md',
+  'LICENSE', 'README.md',
   ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`),
 ];
-assert.deepEqual(inventory(), expected.sort(), 'Only reviewed files may enter the directory package.');
+const expected = [
+  ...directoryFiles, '.github/workflows/claude-audit.yml', '.github/workflows/claude-review.yml',
+  '.github/workflows/validate.yml', '.gitignore', 'CHANGELOG.md', 'SECURITY.md',
+];
+assert.deepEqual(inventory(root), expected.sort(), 'Unexpected files in the marketplace checkout.');
 assert.deepEqual(json('.mcp.json'), { mcpServers: { conviviera: { type: 'http', url: endpoint } } });
 
 const plugin = json('.claude-plugin/plugin.json');
@@ -72,6 +75,23 @@ assert.match(save, /never compose[^.!?]*history[^.!?]*files/i, 'Save must not ex
 assert.match(save, /ask[^\n]*exact note/i, 'A request without note text must prompt for it.');
 assert.match(read('skills/resume/SKILL.md'), /\bref\b/i);
 console.log('Passed sessions package, manifest, connector and skill checks.');
+
+// The publisher scans the repository root. Compare its distribution branch to the tested source.
+if (process.env.DIRECTORY_ROOT) {
+  const directory = resolve(process.env.DIRECTORY_ROOT);
+  const shipped = path => readFileSync(join(directory, path), 'utf8');
+  assert.deepEqual(inventory(directory), directoryFiles.sort(), 'Only end-user files belong in the directory plugin.');
+  for (const path of ['LICENSE', '.mcp.json', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
+    assert.equal(shipped(path).replaceAll('\r\n', '\n'), read(path).replaceAll('\r\n', '\n'), `Changed ${path}`);
+  }
+  const homepage = 'https://github.com/Conviviera/conviviera-claude-plugin/tree/codex/kan-258-claude-directory#readme';
+  assert.deepEqual(JSON.parse(shipped('.claude-plugin/plugin.json')), { ...plugin, homepage, documentationUrl: homepage });
+  assert.deepEqual(JSON.parse(shipped('.claude-plugin/marketplace.json')), { ...market, plugins: [{ ...entry, homepage }] });
+  const description = shipped('README.md');
+  assert.ok(description.trim().split(/\s+/).length >= 40, 'Directory listing requires a description.');
+  assert.doesNotMatch(description, /https?:\/\/|\x60\x60\x60|\/conviviera:/i, 'Use plain-language examples in the listing.');
+  console.log('Passed directory inventory, listing, and source comparison.');
+}
 
 if (process.env.SMOKE_LIVE === '1') {
   // This opt-in check uses only public metadata and an unauthenticated initialization.

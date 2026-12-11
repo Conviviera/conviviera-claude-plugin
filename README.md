@@ -13,4 +13,6 @@ Set `PLUGIN_ROOT` to the directory containing the plugin manifests. Use Node 20 
 PLUGIN_ROOT=/path/to/plugin node sessions-smoke.mjs
 ```
 
-Set `SMOKE_LIVE=1` to also check the corresponding deployment’s public discovery response and unauthenticated MCP challenge. For 3.x this requires an enabled Sessions deployment. The check sends no session data and creates no grant. Installation and an authenticated save followed by recall in a fresh client require separate checks.
+For 3.x, set `DIRECTORY_ROOT` to a clean checkout of the branch prepared for Anthropic. The check compares the two skills, license and server declaration to the marketplace source, checks both manifests and limits the payload to the seven directory files. The listing README and documentation links are specific to the directory.
+
+Set `SMOKE_LIVE=1` to check public discovery and the unauthenticated MCP challenge. For 3.x this requires enabled Sessions and also checks the browser preflight from Claude. The check sends no session data and creates no grant. Installation and an authenticated save followed by recall in a fresh client require separate checks.

@@ -94,7 +94,7 @@ if (process.env.DIRECTORY_ROOT) {
 }
 
 if (process.env.SMOKE_LIVE === '1') {
-  // This opt-in check uses only public metadata and an unauthenticated initialization.
+  // Public discovery, browser preflight, and unauthenticated initialization only.
   const metadataURL = issuer + '/.well-known/oauth-protected-resource/mcp/sessions';
   const options = { redirect: 'error', signal: AbortSignal.timeout(15000) };
   const meta = await fetch(metadataURL, options);
@@ -103,6 +103,23 @@ if (process.env.SMOKE_LIVE === '1') {
   assert.equal(resource.resource, endpoint);
   assert.ok(resource.authorization_servers?.includes(issuer));
   assert.deepEqual(resource.scopes_supported, ['convi:sessions:write']);
+  const origin = 'https://claude.ai';
+  const requestedHeaders = ['authorization', 'content-type', 'mcp-protocol-version'];
+  const preflight = await fetch(endpoint, {
+    ...options,
+    method: 'OPTIONS',
+    headers: {
+      Origin: origin,
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': requestedHeaders.join(', '),
+    },
+  });
+  assert.equal(preflight.status, 204, 'The Sessions gateway did not serve the Claude browser preflight.');
+  assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
+  const allowed = name => (preflight.headers.get(name) ?? '').toLowerCase().split(',').map(item => item.trim());
+  assert.ok(allowed('access-control-allow-methods').includes('post'), 'The preflight must permit POST.');
+  const allowedHeaders = allowed('access-control-allow-headers');
+  for (const name of requestedHeaders) assert.ok(allowedHeaders.includes(name), `Preflight must permit ${name}.`);
   const response = await fetch(endpoint, {
     ...options,
     method: 'POST',
@@ -115,5 +132,5 @@ if (process.env.SMOKE_LIVE === '1') {
   const challenge = response.headers.get('www-authenticate') ?? '';
   assert.match(challenge, /^Bearer\s/i);
   assert.ok(challenge.includes(`resource_metadata="${metadataURL}"`));
-  console.log('Passed deployed sessions discovery and OAuth challenge checks.');
+  console.log('Passed deployed Sessions discovery, Claude browser preflight and OAuth challenge checks.');
 }

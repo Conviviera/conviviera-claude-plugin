@@ -40,5 +40,15 @@ jobs:
       - name: Check the save-and-resume package
         run: node "$RUNNER_TEMP/sessions-smoke.mjs"
         env:
-          SMOKE_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.check_deployed_sessions && '1' || '0' }}
+          SMOKE_LIVE: '0'
+          PLUGIN_ROOT: ${{ github.workspace }}
+      # Main distributes the plugin to existing users. Check the deployment before that upgrade.
+      - name: Verify live Sessions discovery and sign-in before the marketplace upgrade
+        if: >-
+          (github.event_name == 'pull_request' && github.base_ref == 'main') ||
+          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          (github.event_name == 'workflow_dispatch' && inputs.check_deployed_sessions)
+        run: node "$RUNNER_TEMP/sessions-smoke.mjs"
+        env:
+          SMOKE_LIVE: '1'
           PLUGIN_ROOT: ${{ github.workspace }}

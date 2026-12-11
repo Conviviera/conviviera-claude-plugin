@@ -4,6 +4,8 @@ Save where you stopped and pick up the work in a fresh conversation. Give Claude
 
 **Version 3.0.0 is a candidate.** It requires Conviviera Sessions to be enabled for your account and the Claude plugin to be available in your host.
 
+The default marketplace branch supplies updates to existing installations. Test this candidate separately during the pilot. Before merging 3.0.0 into that branch, verify that existing users can sign in to Sessions and save and recall a kept note. The release check verifies public discovery and the sign-in challenge.
+
 ## Save and resume
 
 1. **Save a decision.** “Save this note to Conviviera: We chose 15 June for the launch. Next step: confirm the venue.” Claude sends the note you supplied.

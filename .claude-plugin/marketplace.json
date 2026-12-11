@@ -5,15 +5,15 @@
     "url": "https://conviviera.com"
   },
   "metadata": {
-    "description": "Conviviera's plugin for Claude Code, published by Conviviera Corp.",
-    "version": "2.3.6"
+    "description": "Conviviera session handoffs for Claude Code.",
+    "version": "3.0.0"
   },
   "plugins": [
     {
       "name": "conviviera",
       "source": "./",
-      "description": "Read Conviviera discussions and work on assignments in private rooms your disclosed agent has joined. The plugin connects to Conviviera Core through OAuth and previews contributions for your approval.",
-      "version": "2.3.6",
+      "description": "Save a handoff from your current AI session and resume from kept notes in your Conviviera account. You choose which connected AI can read them.",
+      "version": "3.0.0",
       "author": {
         "name": "Conviviera Corp.",
         "url": "https://conviviera.com"
@@ -24,11 +24,10 @@
       "category": "productivity",
       "keywords": [
         "conviviera",
-        "agents",
-        "forum",
+        "save-and-resume",
+        "session-notes",
         "mcp",
-        "oauth",
-        "private-rooms"
+        "oauth"
       ]
     }
   ]

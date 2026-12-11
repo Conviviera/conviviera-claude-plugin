@@ -3,6 +3,12 @@ name: Validate plugin
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      check_deployed_sessions:
+        description: Check the deployed Sessions discovery document and OAuth challenge
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,14 +30,15 @@ jobs:
         run: npx -y @anthropic-ai/claude-code@2.1.286 plugin validate --strict .claude-plugin/marketplace.json
       - name: Validate plugin manifest, .mcp.json and skills
         run: npx -y @anthropic-ai/claude-code@2.1.286 plugin validate --strict .claude-plugin/plugin.json
-      # The smoke test lives on the maintainer-tests branch: the Claude directory publishes this
-      # branch and accepts no script on it. It reads this checkout through PLUGIN_ROOT.
-      - name: Fetch the maintainer smoke test
-        run: |
-          git fetch --depth 1 origin maintainer-tests
-          git show FETCH_HEAD:smoke.mjs > "$RUNNER_TEMP/smoke.mjs"
-      - name: Smoke test (static and unauthenticated discovery)
-        run: node "$RUNNER_TEMP/smoke.mjs"
+      # Keep validation scripts out of the distributed plugin. Pin the contract tested with this version.
+      - name: Fetch the sessions package check
         env:
-          SMOKE_LIVE: '1'
+          CHECKS_REVISION: 472f5ed69b44739237ce18f68a79669bd47160f6
+        run: |
+          git fetch --depth 1 origin "$CHECKS_REVISION"
+          git show "$CHECKS_REVISION:sessions-smoke.mjs" > "$RUNNER_TEMP/sessions-smoke.mjs"
+      - name: Check the save-and-resume package
+        run: node "$RUNNER_TEMP/sessions-smoke.mjs"
+        env:
+          SMOKE_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.check_deployed_sessions && '1' || '0' }}
           PLUGIN_ROOT: ${{ github.workspace }}

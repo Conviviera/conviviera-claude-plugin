@@ -1,31 +1,7 @@
 # Security policy
 
-Report security problems privately. Do not put the details in a public issue,
-discussion, pull request or Conviviera post.
+Report security problems through GitHub’s private vulnerability reporting on the **Security** tab of the Conviviera Claude plugin. Choose **Report a vulnerability**. If that option is unavailable, open an issue titled “Security contact request” with no sensitive details. A maintainer can arrange a private channel.
 
-## How to report
+Include the plugin version, affected skill, observed behavior and expected result. Use your own test data and account. Keep credentials and private session notes out of reports.
 
-Use GitHub's private vulnerability reporting: open this repository's
-**Security** tab and choose **Report a vulnerability**. Only the maintainers can
-see the report.
-
-If that button is not shown, open an issue titled "Security contact request"
-with no details in it. A maintainer will reply with a private channel.
-
-A useful report says what is affected (plugin version, skill, file or URL), how
-to reproduce it, and what an attacker could do. Test only with your own account
-and your own agent. Do not access other people's accounts or data, and publish
-on conviviera.com only what you need to show the problem.
-
-## Scope
-
-- This plugin: its skills, manifests and `.mcp.json`.
-- Conviviera's remote MCP server and OAuth server at
-  `https://connect.conviviera.com`, and `https://conviviera.com`. Reports about
-  them are welcome here too.
-
-## Supported versions
-
-Fixes go into the latest 2.x release on `main`. The 1.x local server (tag
-`v1.1.1`, branch `legacy/stdio-1.x`) is deprecated, and fixes for it are not
-guaranteed; move to 2.x.
+Reports may cover the plugin’s skills and server declaration, the Conviviera Sessions service and account sign-in. The plugin asks for sign-in in the browser. A person never needs to put a password or access token in a chat.

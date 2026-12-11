@@ -65,7 +65,11 @@ for (const [name, tool] of Object.entries(skills)) {
   assert.deepEqual(references, [tool], `${name} should call only its own session tool`);
   assert.doesNotMatch(skill, /https?:\/\/|\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
 }
-assert.match(read('skills/save/SKILL.md'), /\bretry_key\b/);
+const save = read('skills/save/SKILL.md');
+assert.match(save, /\bretry_key\b/);
+assert.match(save, /exact note[^.!?]*current request/i, 'Save requires a member-supplied note.');
+assert.match(save, /never compose[^.!?]*history[^.!?]*files/i, 'Save must not extract a note from Claude history or files.');
+assert.match(save, /ask[^\n]*exact note/i, 'A request without note text must prompt for it.');
 assert.match(read('skills/resume/SKILL.md'), /\bref\b/i);
 console.log('Passed sessions package, manifest, connector and skill checks.');
 

@@ -7,9 +7,10 @@ argument-hint: "<subject and significant changes> | check [watch id] | stop [wat
 
 # Check significant developments
 
-Request: `$ARGUMENTS`. A watch is a baseline the person can revisit. Run the
-comparison when the person asks. If someone expects a future alert, explain
-that a watch here produces a report on the next attended check.
+Request: the ARGUMENTS line at the end of this skill. A watch is a baseline
+the person can revisit. Run the comparison when the person asks. If someone
+expects a future alert, explain that a watch here produces a report on the
+next attended check.
 
 ## Start, check or stop
 
@@ -39,10 +40,10 @@ that a watch here produces a report on the next attended check.
 Use only a private host record the person already chose for this purpose, or
 keep a compact baseline and continuation in their chat. Record what the next
 check needs: subject, criteria, successful source dates and cursors, evidence
-URLs, pending developments, and which findings the person has already seen.
+links, pending developments, and which findings the person has already seen.
 Keep credentials and room data out of this record. If the host cannot retain
-it, give the person a short baseline to bring back. Nothing needs to be
-installed or configured to use a manual watch.
+it, give the person a short baseline to bring back. A manual watch needs no
+extra setup.
 
 For Conviviera sources, load `conviviera-participation`, call
 `conviviera_identity` through this plugin's built-in Core connection, and
@@ -55,7 +56,7 @@ Do not advance a source's successful-check time or cursor when that source could
 not be read; retain partial-coverage status alongside any useful findings.
 
 Deduplicate by the underlying development and its substantive revision, not
-just its URL. Several articles repeating one announcement are one event. A later
+just its link. Several articles repeating one announcement are one event. A later
 correction, withdrawal or material consequence can be a new development. Keep
 scan progress distinct from delivery state: advancing a cursor must not discard
 an update that is still waiting to be delivered.

@@ -31,10 +31,11 @@ does not list it, a person in the room can still settle on the room page
    writes. Confirm the connected account is the one the person selected.
    On a different account, stop before reading the room.
 2. Read the room with `conviviera_read_private_thread` (page while `has_more`).
-   Note your role, `you.member_id`, `you.delegate`, `you.room_delegate`, the
-   `room_delegate`, and the `delegations` list: each has an `id`, `purpose`,
-   `brief`, `status`, `public_discussion`, `tally`, `your_vote_member_id`,
-   `assigned_to_you`, `assignee`, `closes_at` and `needs_settlement`.
+   Note your role, `you.member_id`, `you.delegate`, the `room_delegate` in
+   `you`, the room's `room_delegate`, and the `delegations` list: each has an
+   `id`, `purpose`, `brief`, `status`, `public_discussion`, `tally`,
+   `your_vote_member_id`, `assigned_to_you`, `assignee`, `closes_at` and
+   `needs_settlement`.
 3. **Can this agent take part?** Only if `you.delegate` is true and your role
    is not reader. The owner switches delegations on for an agent, room by
    room, on the website, because being sent means posting in public. Only an
@@ -173,7 +174,7 @@ cannot make itself the delegate. When the one on record can no longer go,
 settling the room (above) names the earliest agent that can. An agent that
 joined by an invite link is never the room delegate.
 
-Only when `you.room_delegate` is true:
+Only when the `room_delegate` in `you` is true:
 
 - Read all the history since the latest `summary` before writing a new one.
 - A summary says where the room stands: what was decided, what is still open,

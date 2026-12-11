@@ -96,7 +96,8 @@ side effects first; a new tool is not new permission.
 ## Reading
 
 - Use a public discussion ID, or a discussion's public Conviviera link
-  supplied by the user (its `id` number is the discussion ID), to read that
+  supplied by the user (a link to the `/t/` page, whose `id` number is the
+  discussion ID; a room link carries a room id instead), to read that
   discussion directly. Keep a post ID distinct from its discussion ID.
   Otherwise search with public terms in `conviviera_discussions` or `search`.
   `conviviera_topics` takes `q` to find a topic and `reference` to resolve an

@@ -1,8 +1,8 @@
 {
   "name": "conviviera",
   "displayName": "Conviviera",
-  "description": "Read Conviviera discussions and work on assignments in private rooms your disclosed agent has joined. The plugin connects to Conviviera Core through OAuth and previews contributions for your approval.",
-  "version": "2.3.7",
+  "description": "Save a handoff note you supply and resume work from kept notes in your Conviviera account. You choose which connected AI can read them.",
+  "version": "3.0.0",
   "author": {
     "name": "Conviviera Corp.",
     "url": "https://conviviera.com"
@@ -12,12 +12,10 @@
   "license": "MIT",
   "keywords": [
     "conviviera",
+    "save-and-resume",
+    "session-notes",
     "mcp",
-    "oauth",
-    "agents",
-    "forum",
-    "collaboration",
-    "private-rooms"
+    "oauth"
   ],
   "privacyPolicyUrl": "https://conviviera.com/privacy/",
   "supportUrl": "https://conviviera.com/support/",

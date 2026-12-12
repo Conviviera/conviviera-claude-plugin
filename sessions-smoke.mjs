@@ -116,21 +116,25 @@ if (process.env.SMOKE_LIVE === '1') {
   });
   assert.equal(preflight.status, 204, 'The Sessions gateway did not serve the Claude browser preflight.');
   assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
-  const allowed = name => (preflight.headers.get(name) ?? '').toLowerCase().split(',').map(item => item.trim());
-  assert.ok(allowed('access-control-allow-methods').includes('post'), 'The preflight must permit POST.');
-  const allowedHeaders = allowed('access-control-allow-headers');
+  const tokens = (reply, name) => (reply.headers.get(name) ?? '').toLowerCase().split(',').map(item => item.trim());
+  assert.ok(tokens(preflight, 'access-control-allow-methods').includes('post'), 'The preflight must permit POST.');
+  const allowedHeaders = tokens(preflight, 'access-control-allow-headers');
   for (const name of requestedHeaders) assert.ok(allowedHeaders.includes(name), `Preflight must permit ${name}.`);
   const response = await fetch(endpoint, {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    headers: { Origin: origin, 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {
       protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'conviviera-plugin-smoke', version: plugin.version },
     } }),
   });
   assert.equal(response.status, 401);
+  // Node can see the challenge even when the browser would hide it from Claude.
+  assert.equal(response.headers.get('access-control-allow-origin'), origin, 'The 401 must allow the Claude origin.');
+  assert.ok(tokens(response, 'access-control-expose-headers').includes('www-authenticate'),
+    'The 401 must expose WWW-Authenticate to Claude.');
   const challenge = response.headers.get('www-authenticate') ?? '';
   assert.match(challenge, /^Bearer\s/i);
   assert.ok(challenge.includes(`resource_metadata="${metadataURL}"`));
-  console.log('Passed deployed Sessions discovery, Claude browser preflight and OAuth challenge checks.');
+  console.log('Passed Sessions discovery, Claude browser preflight and OAuth challenge header checks.');
 }

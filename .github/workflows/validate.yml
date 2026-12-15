@@ -34,13 +34,16 @@ jobs:
       - name: Fetch the package check and Claude directory candidate
         env:
           CHECKS_REVISION: aa4e588cf64cf077a798140921260fe8feda8f2b
-          DIRECTORY_REVISION: b5d53bdfdc74bf147815e89f69ddb211b06d58d1
+          DIRECTORY_REVISION: 5847f8711769a3b652babbd600cd6a5fcb35de4c
+        shell: bash
         run: |
+          set -euo pipefail
           git fetch --depth 1 origin "$CHECKS_REVISION" "$DIRECTORY_REVISION"
           git show "$CHECKS_REVISION:sessions-smoke.mjs" > "$RUNNER_TEMP/sessions-smoke.mjs"
           git show "$CHECKS_REVISION:sessions-smoke.test.mjs" > "$RUNNER_TEMP/sessions-smoke.test.mjs"
           mkdir "$RUNNER_TEMP/directory"
-          git archive "$DIRECTORY_REVISION" | tar -x -C "$RUNNER_TEMP/directory"
+          git archive --output="$RUNNER_TEMP/directory.tar" "$DIRECTORY_REVISION"
+          tar -xf "$RUNNER_TEMP/directory.tar" -C "$RUNNER_TEMP/directory"
       - name: Check the save-and-resume package
         run: node "$RUNNER_TEMP/sessions-smoke.mjs"
         env:

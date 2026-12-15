@@ -4,7 +4,7 @@ Save a private note in Conviviera and resume the work in another conversation. Y
 
 ## Connect
 
-Sign in to your Conviviera account when prompted. Choose **When I ask** for saves and **This app only** for reading your kept Claude notes. If you used version 2, sign in again to approve this private connection. In Claude Code, select the Conviviera server and choose **Authenticate**.
+Sign in to your Conviviera account when prompted. Choose **When I ask** for saves and **This app only** to read notes kept from the same app. Claude and Claude Code count as separate apps. If you used version 2, sign in again to approve this private connection. In Claude Code, select the Conviviera server and choose **Authenticate**.
 
 ## Save and resume
 
@@ -13,6 +13,8 @@ Sign in to your Conviviera account when prompted. Choose **When I ask** for save
 Claude shows the exact note and destination. You can edit, cancel or approve. If the receipt says the note is pending, open **Review** in Conviviera and choose **Keep**.
 
 In a fresh chat, ask “Find my Conviviera note about the green cover.” If several notes match, choose which one to resume.
+
+If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps even after you choose **Keep**. An empty search cannot tell you whether a note is waiting in **Review**.
 
 ## Share a project with hosted Claude
 
@@ -24,4 +26,4 @@ Each approval includes the project name, version, save time and the fields you s
 
 The plugin uses the note you supply. It does not assemble notes from your chat history, files or memory, and it installs no automatic hooks. Leave out secrets and other people's messages.
 
-Claude and Claude Code count as separate apps. **This app only** includes other connections from the same app. **All apps** permits reading kept notes from other apps too. Both settings require separate permission for each project. Text retrieved in Claude goes to Anthropic for processing. Change permissions or disconnect in **Connections**.
+**This app only** includes other connections from the same app. To read across apps, you can choose **All apps** on the receiving connection in **Connections**. That allows it to read kept notes from every connected app. Projects still need separate approval. Text retrieved in Claude goes to Anthropic for processing. Change permissions or disconnect in **Connections**.

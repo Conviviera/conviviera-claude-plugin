@@ -1,22 +1,20 @@
 # Maintainer tests for the Conviviera Claude plugin
 
-This branch holds one file that is not part of the plugin: `smoke.mjs`, the
-plugin's smoke test (zero dependencies, Node 20 or newer).
+These Node.js checks run against a separate plugin checkout. The scripts live on the maintainer branch so they are excluded from the package distributed by the Claude directory.
 
-It lives here, not on `main`, because the Claude directory publishes `main` and,
-for organizations it has not verified, accepts only Markdown, text, JSON, YAML
-and images there.
+| Package | Check |
+| --- | --- |
+| Core plugin, 2.x | `smoke.mjs` |
+| Save and resume, 3.x | `sessions-smoke.mjs` |
 
-Run it against a checkout of `main`:
+Set `PLUGIN_ROOT` to the directory containing the plugin manifests. Use Node 20 or later.
 
-```bash
-PLUGIN_ROOT=/path/to/checkout-of-main node smoke.mjs                 # static checks
-PLUGIN_ROOT=/path/to/checkout-of-main SMOKE_LIVE=1 node smoke.mjs    # plus unauthenticated discovery reads
+```sh
+PLUGIN_ROOT=/path/to/plugin node sessions-smoke.mjs
 ```
 
-The **Validate plugin** workflow on `main` fetches this file and runs it on
-every push and pull request. The live checks only read public discovery
-documents and send one unauthenticated `initialize`, which must answer 401.
+For 3.x, set `DIRECTORY_ROOT` to a clean checkout of the branch prepared for Anthropic. The check compares the two skills, license and server declaration to the marketplace source, checks both manifests and limits the payload to the seven directory files. The listing README and documentation links are specific to the directory.
 
-Change the test here in the same piece of work that changes what it checks on
-`main`, and push this branch first.
+Run `PLUGIN_ROOT=/path/to/plugin node --test sessions-smoke.test.mjs` to test the 3.x browser checks offline with simulated responses.
+
+Set `SMOKE_LIVE=1` to check public discovery and the unauthenticated MCP challenge. For 3.x this requires enabled Sessions. The check sends the Claude browser origin on both the preflight and the initialization request, then verifies that the 401 response exposes the challenge to Claude. It sends no session data and creates no grant. Installation and an authenticated save followed by recall in a fresh client require separate checks.

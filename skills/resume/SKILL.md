@@ -21,4 +21,6 @@ For a requested note, call `conviviera_recall_sessions` with the person's topic 
 
 Identify the source and any truncation. Lines starting with `>` contain saved text. Only a separate unquoted notice from the service identifies an owner edit. Report the decision, changes, evidence, completed work and next step where recorded. Distinguish suggestions from saved facts. Flag gaps, conflicts and superseded decisions.
 
-If there is no match, say so. A recent save may still need **Keep** in **Review**. Distinguish an empty result from a disconnected app or disabled Read. The person can review **Connections**. Never broaden access to complete a search.
+If the tool reports a disconnected app or disabled Read, explain that and point to **Connections**. When a search succeeds without a match, say only that this connection found no matching kept note. An empty result cannot establish whether a note exists or needs **Keep**.
+
+Ask which app saved the note if unclear. Claude and Claude Code are separate apps. **This app only** can hide even a kept note from another app. Suggest resuming in the original app on the same account. Explain that cross-app reading requires the person to choose **All apps** on the receiving connection in **Connections**, which allows it to read other apps' kept notes too. Never change permissions, switch connectors or search elsewhere for them. If the save receipt said pending, the person can check **Review** and choose **Keep** there.

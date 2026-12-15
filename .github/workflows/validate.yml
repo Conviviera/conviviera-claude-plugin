@@ -34,7 +34,7 @@ jobs:
       - name: Fetch the package check and Claude directory candidate
         env:
           CHECKS_REVISION: aa4e588cf64cf077a798140921260fe8feda8f2b
-          DIRECTORY_REVISION: 0be0bc2adca4614e3bea85531a26246583746bb8
+          DIRECTORY_REVISION: b5d53bdfdc74bf147815e89f69ddb211b06d58d1
         run: |
           git fetch --depth 1 origin "$CHECKS_REVISION" "$DIRECTORY_REVISION"
           git show "$CHECKS_REVISION:sessions-smoke.mjs" > "$RUNNER_TEMP/sessions-smoke.mjs"

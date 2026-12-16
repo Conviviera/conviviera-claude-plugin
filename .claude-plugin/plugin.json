@@ -2,7 +2,7 @@
   "name": "conviviera",
   "displayName": "Conviviera",
   "description": "Pick up where you left off. Save a decision, its source and the next step privately when you ask, then resume in a fresh Claude conversation or copy a handoff into another AI.",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "author": {
     "name": "Conviviera Corp.",
     "url": "https://conviviera.com"
@@ -17,6 +17,7 @@
     "save",
     "resume"
   ],
+  "icon": "./assets/icon.svg",
   "privacyPolicyUrl": "https://conviviera.com/privacy/",
   "supportUrl": "https://conviviera.com/support/",
   "documentationUrl": "https://github.com/Conviviera/conviviera-claude-plugin/tree/codex/kan-258-claude-directory#readme",

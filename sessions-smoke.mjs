@@ -28,7 +28,7 @@ function inventory(base, directory = '') {
 
 const directoryFiles = [
   '.claude-plugin/marketplace.json', '.claude-plugin/plugin.json', '.mcp.json',
-  'LICENSE', 'README.md',
+  'LICENSE', 'README.md', 'assets/icon.svg',
   ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`),
 ];
 const expected = [
@@ -54,7 +54,13 @@ const sharedFields = ['name', 'description', 'version', 'author', 'homepage', 'r
 function onlyFields(object, allowed) {
   for (const key of Object.keys(object)) assert.ok(allowed.includes(key), `Unexpected manifest field: ${key}`);
 }
-onlyFields(plugin, [...sharedFields, 'displayName', 'privacyPolicyUrl', 'documentationUrl', 'termsOfServiceUrl', 'supportUrl']);
+onlyFields(plugin, [...sharedFields, 'displayName', 'privacyPolicyUrl', 'documentationUrl', 'termsOfServiceUrl', 'supportUrl', 'icon']);
+// The directory listing icon matches Conviviera in ChatGPT. SVG is text, so the scan can read it.
+assert.equal(plugin.icon, './assets/icon.svg');
+const icon = read('assets/icon.svg');
+assert.match(icon, /^<svg[^>]*viewBox="0 0 96 96"/);
+assert.match(icon, /fill="#214E34"/i, 'Use the Conviviera brand colour.');
+assert.doesNotMatch(icon, /<script|\bon[a-z]+=|href=/i, 'Keep the icon a plain drawing.');
 onlyFields(market, ['$schema', 'name', 'owner', 'metadata', 'plugins']);
 onlyFields(entry, [...sharedFields, 'source', 'category', 'tags']);
 
@@ -81,7 +87,7 @@ if (process.env.DIRECTORY_ROOT) {
   const directory = resolve(process.env.DIRECTORY_ROOT);
   const shipped = path => readFileSync(join(directory, path), 'utf8');
   assert.deepEqual(inventory(directory), directoryFiles.sort(), 'Only end-user files belong in the directory plugin.');
-  for (const path of ['LICENSE', '.mcp.json', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
+  for (const path of ['LICENSE', '.mcp.json', 'assets/icon.svg', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
     assert.equal(shipped(path).replaceAll('\r\n', '\n'), read(path).replaceAll('\r\n', '\n'), `Changed ${path}`);
   }
   const homepage = 'https://github.com/Conviviera/conviviera-claude-plugin/tree/codex/kan-258-claude-directory#readme';

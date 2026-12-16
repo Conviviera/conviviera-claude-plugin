@@ -18,7 +18,7 @@ Write the handoff yourself. A short name, the decision, its source and the next 
 
 > Save this in Conviviera. Pickup pilot. Decision — Start with five invited testers. Source — My planning notes. Next step — Draft the store checklist.
 
-Claude shows the exact note and destination before anything is sent. You can edit, cancel or approve. If the receipt says the note is pending, open **Review** in Conviviera and choose **Keep**. Until then, Claude can’t retrieve it.
+Claude shows the exact note and destination before anything is sent. You can edit, cancel or approve. If the receipt says the note is pending, open **Review** in Conviviera and choose **Keep**. Until then, Claude can’t retrieve it. Unsure after a retry? Check **History** in Conviviera before saving again.
 
 Claude saves only the note you supply. It does not write one from your chat history, files or memory.
 

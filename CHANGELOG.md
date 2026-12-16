@@ -1,6 +1,13 @@
 # Changelog
 
-## 3.0.0 — Unreleased
+## 3.0.1 — Unreleased
+
+- Reworded the listing, README and both skills to match Conviviera in ChatGPT. Pick up where you left off, with the same decision, source and next step layout and the same Pickup pilot examples.
+- Resume now answers in two parts. From your kept note reports what was saved. Proposed by Claude holds the new work. A request that names a project and refers to earlier agreed work can start a lookup by project name.
+- Save describes the short handoff layout and can write a handoff to copy into another AI without saving it. Save still sends only the exact note the member supplies and approves. Claude does not write notes from chat history, files or memory.
+- No change to the server address, permissions or tools.
+
+## 3.0.0 — 2026-12-15
 
 - Added two skills for saving a handoff note the member supplies and resuming from kept notes in the member’s private Conviviera Notes.
 - Require confirmation of the exact note and its destination. Pending saves need Keep in Review.

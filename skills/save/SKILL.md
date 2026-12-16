@@ -42,6 +42,6 @@ Report only what the receipt confirms.
 
 ## Copy a handoff without saving
 
-When the person asks for a handoff to paste into another AI, or says not to save, write it in this conversation and call no tool. Use only what the person points to in this conversation. Use the same short name and three labeled lines in one plain block. Write “Not supplied” for a missing source and mark open choices as undecided. Leave out secrets, account links and other people's messages. Keep review links, references and retry keys out of the block.
+When the person asks for a handoff to paste into another AI, write it in this conversation and call no tool. Declining or cancelling a save is not a request for a handoff. Use only what the person points to in this conversation. Use the same short name and three labeled lines in one plain block. Write “Not supplied” for a missing source and mark open choices as undecided. Leave out secrets, account links and other people's messages. Keep review links, references and retry keys out of the block.
 
 The person copies and pastes it themselves. Never send it anywhere or claim another AI can read it. A handoff written here is a draft. It becomes a note to save only when the person sends that text themselves in a later request to save. Then preview it and wait for approval as above.

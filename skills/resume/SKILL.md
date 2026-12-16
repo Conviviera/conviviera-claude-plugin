@@ -11,7 +11,7 @@ Use only this plugin's bundled Conviviera Sessions connection. Ask which note or
 
 ## Start with the work
 
-Make the requested work the main result. Never require the person to repeat details a kept note already holds. Look up a note only when the person asks to resume, or names a project and refers to something decided or saved earlier. When the decision and next step are already in this conversation or in a handoff the person pasted, use them. No lookup unless the person asks to resume from a saved note.
+Make the requested work the main result. Never require the person to repeat details a kept note already holds. Look up a note only when the person asks to resume, or names a project and refers to something decided or saved earlier. When the decision and next step are already in this conversation or in a handoff the person pasted, use them instead of looking up a note, unless the person asks to resume from a saved note.
 
 - “Resume Pickup pilot.” Search for “Pickup pilot”. The name alone is enough.
 - “Draft the store checklist we agreed for Pickup pilot.” Search for “Pickup pilot”, then check that the saved next step matches the requested work. If it does not match, say what the note records and ask before using it.

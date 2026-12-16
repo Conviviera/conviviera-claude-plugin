@@ -1,8 +1,8 @@
 {
   "name": "conviviera",
   "displayName": "Conviviera",
-  "description": "Save a handoff note you supply and resume work from kept notes in your Conviviera account. You choose which connected AI can read them.",
-  "version": "3.0.0",
+  "description": "Pick up where you left off. Save a decision, its source and the next step privately when you ask, then resume in a fresh Claude conversation or copy a handoff into another AI.",
+  "version": "3.0.1",
   "author": {
     "name": "Conviviera Corp.",
     "url": "https://conviviera.com"
@@ -11,11 +11,11 @@
   "repository": "https://github.com/Conviviera/conviviera-claude-plugin",
   "license": "MIT",
   "keywords": [
-    "conviviera",
-    "save-and-resume",
-    "session-notes",
-    "mcp",
-    "oauth"
+    "handoff",
+    "notes",
+    "projects",
+    "save",
+    "resume"
   ],
   "privacyPolicyUrl": "https://conviviera.com/privacy/",
   "supportUrl": "https://conviviera.com/support/",

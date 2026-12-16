@@ -5,15 +5,15 @@
     "url": "https://conviviera.com"
   },
   "metadata": {
-    "description": "Save your own handoff notes and resume work in Claude Code.",
-    "version": "3.0.0"
+    "description": "Pick up where you left off in Claude. Save a decision and next step privately, then resume by name.",
+    "version": "3.0.1"
   },
   "plugins": [
     {
       "name": "conviviera",
       "source": "./",
-      "description": "Save a handoff note you supply and resume work from kept notes in your Conviviera account. You choose which connected AI can read them.",
-      "version": "3.0.0",
+      "description": "Pick up where you left off. Save a decision, its source and the next step privately when you ask, then resume in a fresh Claude conversation or copy a handoff into another AI.",
+      "version": "3.0.1",
       "author": {
         "name": "Conviviera Corp.",
         "url": "https://conviviera.com"
@@ -23,11 +23,11 @@
       "license": "MIT",
       "category": "productivity",
       "keywords": [
-        "conviviera",
-        "save-and-resume",
-        "session-notes",
-        "mcp",
-        "oauth"
+        "handoff",
+        "notes",
+        "projects",
+        "save",
+        "resume"
       ]
     }
   ]

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.2 — Unreleased
+
+- Added the Conviviera logo as the directory listing icon, the same mark and green as Conviviera in ChatGPT.
+- No change to the skills, wording, server address, permissions or tools.
+
 ## 3.0.1 — Unreleased
 
 - Reworded the listing, README and both skills to match Conviviera in ChatGPT. Pick up where you left off, with the same decision, source and next step layout and the same Pickup pilot examples.

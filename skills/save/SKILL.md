@@ -21,7 +21,7 @@ A handoff reads best as a short name for the work followed by three labeled line
 
 When asked what to include, describe this layout and let the person write it. If a supplied note leaves out one of these parts, show it as written and mention once what a later Resume would lack. The person chooses whether to add it. Never fill a gap yourself or mark anything decided that the person left open.
 
-Check the supplied text before previewing it. If it contains secrets, transcripts, private-room content or other people's messages, ask for revised wording without repeating the sensitive material. A note can contain up to 8,000 characters and an optional one-line title up to 80. Ask for a revision if needed. Never silently rewrite, shorten or filter the text.
+Check the supplied text before previewing it. If it contains secrets, transcripts, private collaboration content or other people's messages, ask for revised wording without repeating the sensitive material. Conviviera refuses a note with an email address, a phone number or a file path such as src/auth/login.php. Ask for wording without them before the preview. A file name alone is fine. A note can contain up to 8,000 characters and an optional one-line title up to 80. Ask for a revision if needed. Never silently rewrite, shorten or filter the text.
 
 ## Preview before sending
 

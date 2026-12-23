@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.3 — Unreleased
+
+- Resume now handles “Where were we?” and “Pick up where we left off” when no project is named. Where Conviviera lists recent kept notes by title, Claude shows the titles and asks which one to continue. Until then it asks for a project name, as before.
+- A note found by its words, not by its name as written, is offered by title. Claude asks before opening it.
+- Save asks for wording without email addresses, phone numbers and file paths before the preview. Conviviera refuses a note that has them.
+- The README says how to get the plugin, how to create an account while connecting and how to update from version 2.
+- The listing links to the Claude setup page and guide on conviviera.com.
+- No change to the server address, permissions or tools.
+
 ## 3.0.2 — 2026-12-16
 
 - Added the Conviviera logo as the directory listing icon, the same mark and green as Conviviera in ChatGPT.

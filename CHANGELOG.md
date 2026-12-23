@@ -1,11 +1,11 @@
 # Changelog
 
-## 3.0.2 — Unreleased
+## 3.0.2 — 2026-12-16
 
 - Added the Conviviera logo as the directory listing icon, the same mark and green as Conviviera in ChatGPT.
 - No change to the skills, wording, server address, permissions or tools.
 
-## 3.0.1 — Unreleased
+## 3.0.1 — 2026-12-15
 
 - Reworded the listing, README and both skills to match Conviviera in ChatGPT. Pick up where you left off, with the same decision, source and next step layout and the same Pickup pilot examples.
 - Resume now answers in two parts. From your kept note reports what was saved. Proposed by Claude holds the new work. A request that names a project and refers to earlier agreed work can start a lookup by project name.

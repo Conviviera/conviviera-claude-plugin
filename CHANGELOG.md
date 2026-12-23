@@ -7,6 +7,7 @@
 - Save asks for wording without email addresses, phone numbers and file paths before the preview. Conviviera refuses a note that has them.
 - The README says how to get the plugin, how to create an account while connecting and how to update from version 2.
 - The listing links to the Claude setup page and guide on conviviera.com.
+- The connection has one name, Conviviera. The skills, README and security notes no longer use another.
 - No change to the server address, permissions or tools.
 
 ## 3.0.2 — 2026-12-16

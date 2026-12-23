@@ -4,7 +4,7 @@ Report security problems through GitHub’s private vulnerability reporting on t
 
 Include the plugin version, affected skill, observed behavior and expected result. Use your own test data and account. Keep credentials and private session notes out of reports.
 
-Reports may cover the plugin’s skills and server declaration, the Conviviera Sessions service and account sign-in. The plugin asks for sign-in in the browser. A person never needs to put a password or access token in a chat.
+Reports may cover the plugin’s skills and server declaration, the Conviviera service and account sign-in. The plugin asks for sign-in in the browser. A person never needs to put a password or access token in a chat.
 
 Save sends the exact handoff a person supplies and approves for their private account, along with an optional title and a retry key. It does not collect chat history or build behavioral profiles. If the supplied note contains confidential credentials, private collaboration material or someone else’s messages, the skill asks the person to revise it before sending.
 

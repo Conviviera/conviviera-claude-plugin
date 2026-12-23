@@ -27,11 +27,11 @@ Check the supplied text before previewing it. If it contains secrets, transcript
 
 If `conviviera_save_session` is not offered in this conversation, do not ask for approval. Say saving is not available on this connection, point to **Connections**, suggest refreshing the tools list after a change and offer a handoff to copy. Do not guess the reason.
 
-Show the exact title and note in this conversation as one plain block the person can read and copy. If no title was supplied, explain that Conviviera will derive a short title from the note. Identify the destination outside the block as the person's private Conviviera Notes on this connection. Ask the person to approve, edit or cancel. Wait for explicit confirmation of the preview and destination before calling any tool. A change to either requires a fresh preview and confirmation. Showing, editing or copying a note does not authorize saving it. If the person declines or cancels, stop and do not ask again.
+Show the exact title and note in this conversation as one plain block the person can read and copy. If no title was supplied, explain that Conviviera will derive a short title from the note. Identify the destination outside the block as the person's private notes in Conviviera. Ask the person to approve, edit or cancel. Wait for explicit confirmation of the preview and destination before calling any tool. A change to either requires a fresh preview and confirmation. Showing, editing or copying a note does not authorize saving it. If the person declines or cancels, stop and do not ask again.
 
 ## Save on approval
 
-Use only this plugin's bundled Conviviera Sessions connection. Call `conviviera_save_session` with the approved note in `summary`, the optional supplied `title` and a fresh random 32-character hexadecimal `retry_key`. Omit times and model details. If the response is lost, retry once with the identical arguments and key. If the outcome remains uncertain, stop, say so and suggest checking **History** in Conviviera before saving again. Never retry uncertain delivery with a new key.
+Use only this plugin's bundled Conviviera connection. Call `conviviera_save_session` with the approved note in `summary`, the optional supplied `title` and a fresh random 32-character hexadecimal `retry_key`. Omit times and model details. If the response is lost, retry once with the identical arguments and key. If the outcome remains uncertain, stop, say so and suggest checking **History** in Conviviera before saving again. Never retry uncertain delivery with a new key.
 
 Report only what the receipt confirms.
 

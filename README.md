@@ -1,4 +1,4 @@
-# Conviviera for Claude
+# Conviviera
 
 Pick up where you left off.
 

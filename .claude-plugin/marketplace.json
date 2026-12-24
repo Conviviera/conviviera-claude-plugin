@@ -6,19 +6,19 @@
   },
   "metadata": {
     "description": "Pick up where you left off in Claude. Save a decision and next step privately, then resume by name.",
-    "version": "3.0.2"
+    "version": "3.0.3"
   },
   "plugins": [
     {
       "name": "conviviera",
       "source": "./",
       "description": "Pick up where you left off. Save a decision, its source and the next step privately when you ask, then resume in a fresh Claude conversation or copy a handoff into another AI.",
-      "version": "3.0.2",
+      "version": "3.0.3",
       "author": {
         "name": "Conviviera Corp.",
         "url": "https://conviviera.com"
       },
-      "homepage": "https://github.com/Conviviera/conviviera-claude-plugin/tree/codex/kan-258-claude-directory#readme",
+      "homepage": "https://conviviera.com/connect/?app=claude",
       "repository": "https://github.com/Conviviera/conviviera-claude-plugin",
       "license": "MIT",
       "category": "productivity",

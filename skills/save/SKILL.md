@@ -21,17 +21,17 @@ A handoff reads best as a short name for the work followed by three labeled line
 
 When asked what to include, describe this layout and let the person write it. If a supplied note leaves out one of these parts, show it as written and mention once what a later Resume would lack. The person chooses whether to add it. Never fill a gap yourself or mark anything decided that the person left open.
 
-Check the supplied text before previewing it. If it contains secrets, transcripts, private-room content or other people's messages, ask for revised wording without repeating the sensitive material. A note can contain up to 8,000 characters and an optional one-line title up to 80. Ask for a revision if needed. Never silently rewrite, shorten or filter the text.
+Check the supplied text before previewing it. If it contains secrets, transcripts, private collaboration content or other people's messages, ask for revised wording without repeating the sensitive material. Conviviera refuses a note with an email address, a phone number or a file path such as src/auth/login.php. Ask for wording without them before the preview. A file name alone is fine. A note can contain up to 8,000 characters and an optional one-line title up to 80. Ask for a revision if needed. Never silently rewrite, shorten or filter the text.
 
 ## Preview before sending
 
 If `conviviera_save_session` is not offered in this conversation, do not ask for approval. Say saving is not available on this connection, point to **Connections**, suggest refreshing the tools list after a change and offer a handoff to copy. Do not guess the reason.
 
-Show the exact title and note in this conversation as one plain block the person can read and copy. If no title was supplied, explain that Conviviera will derive a short title from the note. Identify the destination outside the block as the person's private Conviviera Notes on this connection. Ask the person to approve, edit or cancel. Wait for explicit confirmation of the preview and destination before calling any tool. A change to either requires a fresh preview and confirmation. Showing, editing or copying a note does not authorize saving it. If the person declines or cancels, stop and do not ask again.
+Show the exact title and note in this conversation as one plain block the person can read and copy. If no title was supplied, explain that Conviviera will derive a short title from the note. Identify the destination outside the block as the person's private notes in Conviviera. Ask the person to approve, edit or cancel. Wait for explicit confirmation of the preview and destination before calling any tool. A change to either requires a fresh preview and confirmation. Showing, editing or copying a note does not authorize saving it. If the person declines or cancels, stop and do not ask again.
 
 ## Save on approval
 
-Use only this plugin's bundled Conviviera Sessions connection. Call `conviviera_save_session` with the approved note in `summary`, the optional supplied `title` and a fresh random 32-character hexadecimal `retry_key`. Omit times and model details. If the response is lost, retry once with the identical arguments and key. If the outcome remains uncertain, stop, say so and suggest checking **History** in Conviviera before saving again. Never retry uncertain delivery with a new key.
+Use only this plugin's bundled Conviviera connection. Call `conviviera_save_session` with the approved note in `summary`, the optional supplied `title` and a fresh random 32-character hexadecimal `retry_key`. Omit times and model details. If the response is lost, retry once with the identical arguments and key. If the outcome remains uncertain, stop, say so and suggest checking **History** in Conviviera before saving again. Never retry uncertain delivery with a new key.
 
 Report only what the receipt confirms.
 

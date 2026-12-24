@@ -90,9 +90,12 @@ if (process.env.DIRECTORY_ROOT) {
   for (const path of ['LICENSE', '.mcp.json', 'assets/icon.svg', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
     assert.equal(shipped(path).replaceAll('\r\n', '\n'), read(path).replaceAll('\r\n', '\n'), `Changed ${path}`);
   }
-  const homepage = 'https://github.com/Conviviera/conviviera-claude-plugin/tree/codex/kan-258-claude-directory#readme';
-  assert.deepEqual(JSON.parse(shipped('.claude-plugin/plugin.json')), { ...plugin, homepage, documentationUrl: homepage });
-  assert.deepEqual(JSON.parse(shipped('.claude-plugin/marketplace.json')), { ...market, plugins: [{ ...entry, homepage }] });
+  // Both listings send a newcomer to the setup page, where an account starts. The guide is the documentation.
+  assert.equal(plugin.homepage, 'https://conviviera.com/connect/?app=claude');
+  assert.equal(entry.homepage, plugin.homepage);
+  assert.equal(plugin.documentationUrl, 'https://conviviera.com/guides/claude/');
+  assert.deepEqual(JSON.parse(shipped('.claude-plugin/plugin.json')), plugin);
+  assert.deepEqual(JSON.parse(shipped('.claude-plugin/marketplace.json')), market);
   const description = shipped('README.md');
   assert.ok(description.trim().split(/\s+/).length >= 40, 'Directory listing requires a description.');
   assert.doesNotMatch(description, /https?:\/\/|\x60\x60\x60|\/conviviera:/i, 'Use plain-language examples in the listing.');

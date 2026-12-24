@@ -1,6 +1,6 @@
 # Security policy
 
-Report security problems through GitHub’s private vulnerability reporting on the **Security** tab of the Conviviera Claude plugin. Choose **Report a vulnerability**. If that option is unavailable, open an issue titled “Security contact request” with no sensitive details. A maintainer can arrange a private channel.
+Report security problems through GitHub’s private vulnerability reporting on the **Security** tab of this repository. Choose **Report a vulnerability**. If that option is unavailable, open an issue titled “Security contact request” with no sensitive details. A maintainer can arrange a private channel.
 
 Include the plugin version, affected skill, observed behavior and expected result. Use your own test data and account. Keep credentials and private session notes out of reports.
 

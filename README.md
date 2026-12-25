@@ -62,7 +62,7 @@ With Read on, open a fresh chat and use the name alone.
 
 Claude reports the saved decision, source and next step under **From your kept note**, with any key details, finished work and open questions the note holds. Anything it drafts next appears under **Proposed by Claude**. If several notes match, choose which one to resume.
 
-If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps, even kept ones. An empty search cannot tell you whether a note is waiting in **Review**.
+If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps, even kept ones. If notes from this connection still wait for **Keep**, Claude tells you how many and links to **Review**. It can’t tell whether one of them is the note you want.
 
 ## Copy a handoff
 

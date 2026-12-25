@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.2 — 2026-12-25
+
+- When a search finds nothing, Resume now passes on how many notes from this connection still wait for **Keep**, with the link to Review. Before, it said only that nothing was found.
+- Resume never claims that a waiting note is the one you want. Conviviera sends the number alone, without a title or any text.
+- The README says what Claude tells you after an empty search.
+- No change to how a note is written, shown, approved or saved, or to the server address, permissions or tool names.
+
 ## 3.1.1 — 2026-12-25
 
 - The Save skill no longer holds a link, a typed command or a sample file name. Anthropic’s directory refused 3.1.0 because of the link: a live plugin can’t change its text while a skill has a web address.

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { crc32, inflateSync } from 'node:zlib';
 
 if (!process.env.PLUGIN_ROOT) throw new Error('Set PLUGIN_ROOT to the plugin checkout.');
 const root = resolve(process.env.PLUGIN_ROOT);
@@ -28,7 +29,7 @@ function inventory(base, directory = '') {
 
 const directoryFiles = [
   '.claude-plugin/marketplace.json', '.claude-plugin/plugin.json', '.mcp.json',
-  'LICENSE', 'README.md', 'assets/icon.svg',
+  'LICENSE', 'README.md', 'assets/icon.png',
   ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`),
 ];
 const expected = [
@@ -55,12 +56,30 @@ function onlyFields(object, allowed) {
   for (const key of Object.keys(object)) assert.ok(allowed.includes(key), `Unexpected manifest field: ${key}`);
 }
 onlyFields(plugin, [...sharedFields, 'displayName', 'privacyPolicyUrl', 'documentationUrl', 'termsOfServiceUrl', 'supportUrl', 'icon']);
-// The directory listing icon matches Conviviera in ChatGPT. SVG is text, so the scan can read it.
-assert.equal(plugin.icon, './assets/icon.svg');
-const icon = read('assets/icon.svg');
-assert.match(icon, /^<svg[^>]*viewBox="0 0 96 96"/);
-assert.match(icon, /fill="#214E34"/i, 'Use the Conviviera brand colour.');
-assert.doesNotMatch(icon, /<script|\bon[a-z]+=|href=/i, 'Keep the icon a plain drawing.');
+// The directory listing icon matches Conviviera in ChatGPT. The directory inspects images, so ship one
+// complete, plain PNG: valid checksums, no metadata and nothing after the end marker.
+assert.equal(plugin.icon, './assets/icon.png');
+const icon = readFileSync(join(root, 'assets/icon.png'));
+assert.equal(icon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'The icon must be a PNG.');
+const chunks = [];
+for (let at = 8; at < icon.length;) {
+  const end = at + 12 + icon.readUInt32BE(at);
+  assert.ok(end <= icon.length, 'The icon PNG is cut short.');
+  assert.equal(crc32(icon.subarray(at + 4, end - 4)), icon.readUInt32BE(end - 4), 'The icon PNG is damaged.');
+  chunks.push({ type: icon.toString('latin1', at + 4, at + 8), data: icon.subarray(at + 8, end - 4) });
+  at = end;
+}
+assert.match(chunks.map(chunk => chunk.type).join(' '), /^IHDR(?: IDAT)+ IEND$/, 'Keep the icon PNG plain.');
+const header = chunks[0].data;
+assert.deepEqual([header.readUInt32BE(0), header.readUInt32BE(4)], [512, 512], 'The icon must be 512 by 512.');
+assert.deepEqual([...header.subarray(8)], [8, 2, 0, 0, 0], 'Use 8-bit RGB without transparency.');
+const pixels = inflateSync(Buffer.concat(chunks.filter(chunk => chunk.type === 'IDAT').map(chunk => chunk.data)));
+assert.equal(pixels.length, 512 * (1 + 512 * 3), 'The icon PNG is incomplete.');
+assert.equal(pixels.toString('hex', 1, 4), '214e34', 'Use the Conviviera brand colour.');
+// Naming a bundled image in text can hold a version for review. Only plugin.json may name it.
+for (const path of expected.filter(path => path.endsWith('.md'))) {
+  assert.doesNotMatch(read(path), /icon\.(?:png|svg)/i, `${path} should not name the listing icon.`);
+}
 onlyFields(market, ['$schema', 'name', 'owner', 'metadata', 'plugins']);
 onlyFields(entry, [...sharedFields, 'source', 'category', 'tags']);
 
@@ -87,9 +106,10 @@ if (process.env.DIRECTORY_ROOT) {
   const directory = resolve(process.env.DIRECTORY_ROOT);
   const shipped = path => readFileSync(join(directory, path), 'utf8');
   assert.deepEqual(inventory(directory), directoryFiles.sort(), 'Only end-user files belong in the directory plugin.');
-  for (const path of ['LICENSE', '.mcp.json', 'assets/icon.svg', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
+  for (const path of ['LICENSE', '.mcp.json', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
     assert.equal(shipped(path).replaceAll('\r\n', '\n'), read(path).replaceAll('\r\n', '\n'), `Changed ${path}`);
   }
+  assert.ok(readFileSync(join(directory, 'assets/icon.png')).equals(icon), 'Changed assets/icon.png');
   // Both listings send a newcomer to the setup page, where an account starts. The guide is the documentation.
   assert.equal(plugin.homepage, 'https://conviviera.com/connect/?app=claude');
   assert.equal(entry.homepage, plugin.homepage);

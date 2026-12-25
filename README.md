@@ -7,7 +7,7 @@ These Node.js checks run against a separate plugin checkout. The scripts live on
 | Core plugin, 2.x | `smoke.mjs` |
 | Save and resume, 3.x | `sessions-smoke.mjs` |
 
-Set `PLUGIN_ROOT` to the directory containing the plugin manifests. Use Node 20.15 or later.
+Set `PLUGIN_ROOT` to the directory containing the plugin manifests. Use Node 20 or later.
 
 ```sh
 PLUGIN_ROOT=/path/to/plugin node sessions-smoke.mjs

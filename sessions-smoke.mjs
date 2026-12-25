@@ -64,8 +64,9 @@ assert.doesNotMatch(icon, /<script|\bon[a-z]+=|href=/i, 'Keep the icon a plain d
 onlyFields(market, ['$schema', 'name', 'owner', 'metadata', 'plugins']);
 onlyFields(entry, [...sharedFields, 'source', 'category', 'tags']);
 
-// Save links one page, where a member turns Save on. Any other address, or this link twice, still fails.
-const settingsLink = '[Manage access](https://conviviera.com/calendar/settings/)';
+// The directory refuses changed text in a live plugin while a skill has a web address, a command or a name that
+// looks like an address. It refused 3.1.0 for one link. It allows addresses in the README and the manifest links.
+const directoryRefuses = /https?:|www\.|\]\(|`\/|\b[a-z][a-z-]*\.(?:com|org|net|io|ai|dev|app|top|php|js|sh|json)\b/i;
 for (const [name, tool] of Object.entries(skills)) {
   const skill = read(`skills/${name}/SKILL.md`);
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(skill);
@@ -74,8 +75,8 @@ for (const [name, tool] of Object.entries(skills)) {
   assert.doesNotMatch(frontmatter[1], /^(?:allowed-tools|hooks|context|agent):/m);
   const references = [...new Set(skill.match(/conviviera_[a-z][a-z_]+/g) ?? [])];
   assert.deepEqual(references, [tool], `${name} should call only its own session tool`);
-  const text = name === 'save' ? skill.replace(settingsLink, '') : skill;
-  assert.doesNotMatch(text, /https?:\/\/|\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
+  assert.doesNotMatch(skill, /\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
+  assert.doesNotMatch(skill, directoryRefuses, `The directory would refuse this text in ${name}.`);
 }
 const save = read('skills/save/SKILL.md');
 assert.match(save, /\bretry_key\b/);

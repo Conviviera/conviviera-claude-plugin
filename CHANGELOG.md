@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.1 — 2026-12-25
+
+- The Save skill no longer holds a link, a typed command or a sample file name. Anthropic’s directory refused 3.1.0 because of the link: a live plugin can’t change its text while a skill has a web address.
+- If you aren’t signed in or Save is off, Claude still says how to fix it, now in plain words.
+- No change to how a note is written, shown, approved or saved, or to the server address, permissions or tool names.
+
 ## 3.1.0 — 2026-12-25
 
 - “Save this” is now enough. Claude writes a short note from the current conversation, shows the exact text and its destination, and saves it only after you approve. Before, you had to supply the note.

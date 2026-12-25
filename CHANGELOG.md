@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.1.0 — Unreleased
+## 3.1.0 — 2026-12-25
 
 - “Save this” is now enough. Claude writes a short note from the current conversation, shows the exact text and its destination, and saves it only after you approve. Before, you had to supply the note.
 - The note holds the decision, its source and the next step. When the conversation has them, it adds key details, what’s done and what’s still open, so the work can continue in another AI or a later Claude chat.

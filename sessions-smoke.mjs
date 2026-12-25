@@ -64,6 +64,8 @@ assert.doesNotMatch(icon, /<script|\bon[a-z]+=|href=/i, 'Keep the icon a plain d
 onlyFields(market, ['$schema', 'name', 'owner', 'metadata', 'plugins']);
 onlyFields(entry, [...sharedFields, 'source', 'category', 'tags']);
 
+// Save links one page, where a member turns Save on. Any other address, or this link twice, still fails.
+const settingsLink = '[Manage access](https://conviviera.com/calendar/settings/)';
 for (const [name, tool] of Object.entries(skills)) {
   const skill = read(`skills/${name}/SKILL.md`);
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(skill);
@@ -72,13 +74,20 @@ for (const [name, tool] of Object.entries(skills)) {
   assert.doesNotMatch(frontmatter[1], /^(?:allowed-tools|hooks|context|agent):/m);
   const references = [...new Set(skill.match(/conviviera_[a-z][a-z_]+/g) ?? [])];
   assert.deepEqual(references, [tool], `${name} should call only its own session tool`);
-  assert.doesNotMatch(skill, /https?:\/\/|\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
+  const text = name === 'save' ? skill.replace(settingsLink, '') : skill;
+  assert.doesNotMatch(text, /https?:\/\/|\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
 }
 const save = read('skills/save/SKILL.md');
 assert.match(save, /\bretry_key\b/);
-assert.match(save, /exact note[^.!?]*current request/i, 'Save requires a member-supplied note.');
-assert.match(save, /never compose[^.!?]*history[^.!?]*files/i, 'Save must not extract a note from Claude history or files.');
-assert.match(save, /ask[^\n]*exact note/i, 'A request without note text must prompt for it.');
+assert.match(save, /write a note only when the person asks to save/i, 'Save writes a note only on request.');
+assert.match(save, /never offer to save unprompted/i, 'Save is never offered.');
+assert.match(save, /write it from this conversation alone/i, 'Save uses only the current conversation.');
+assert.match(save, /never read[^.!?]*memory[^.!?]*earlier chats[^.!?]*summaries[^.!?]*files/i,
+  'Save must not take a note from Claude memory, earlier chats, summaries or files.');
+assert.match(save, /never use notes to build a profile[^.!?]*behavior across sessions/i, 'Notes must not become a profile or change Claude.');
+assert.match(save, /show the exact title and note/i, 'The person must see the exact text.');
+assert.match(save, /wait for explicit confirmation[^.!?]*preview[^.!?]*destination/i, 'Save needs approval of that text and destination.');
+assert.match(save, /unanswered, dismissed, timed-out or automatic answer is not approval/i, 'Silence is not approval.');
 assert.match(read('skills/resume/SKILL.md'), /\bref\b/i);
 console.log('Passed sessions package, manifest, connector and skill checks.');
 

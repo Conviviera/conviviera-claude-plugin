@@ -1,6 +1,11 @@
 # Changelog
 
-## 3.0.4 — Unreleased
+## 3.0.5 — Unreleased
+
+- The listing icon is the SVG from 3.0.3 again. The Claude directory did not accept 3.0.4.
+- No change to the skills, wording, server address, permissions or tools.
+
+## 3.0.4 — 2026-12-25 (GitHub only)
 
 - The directory listing icon is now a 512 px PNG. It is the same mark and green as before.
 - No change to the skills, wording, server address, permissions or tools.

@@ -33,8 +33,8 @@ jobs:
       # Keep validation scripts out of the distributed plugin. Pin the contract tested with this version.
       - name: Fetch the package check and Claude directory candidate
         env:
-          CHECKS_REVISION: 6640528bd89ded6efbe991737778a07fa63814b8
-          DIRECTORY_REVISION: 74be74f1904fabb063ef76f2cd753ba133f067cd
+          CHECKS_REVISION: 73c8dfb0b8461d05cc8bd3507700827e07b3f4d4
+          DIRECTORY_REVISION: 83504b9b5731b400b8d496c93062d434f0a90ccb
         shell: bash
         run: |
           set -euo pipefail

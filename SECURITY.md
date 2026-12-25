@@ -6,6 +6,6 @@ Include the plugin version, affected skill, observed behavior and expected resul
 
 Reports may cover the plugin’s skills and server declaration, the Conviviera service and account sign-in. The plugin asks for sign-in in the browser. A person never needs to put a password or access token in a chat.
 
-Save sends the exact handoff a person supplies and approves for their private account, along with an optional title and a retry key. It does not collect chat history or build behavioral profiles. If the supplied note contains confidential credentials, private collaboration material or someone else’s messages, the skill asks the person to revise it before sending.
+When a person asks to save, Claude writes a short handoff from the current conversation alone and shows it. Save sends only the exact text the person approves to their private account, along with its title and a retry key. It does not read Claude’s memory, earlier chats, conversation summaries or files, collect chat history or build behavioral profiles. The skill tells Claude to leave out confidential credentials, private collaboration material and other people’s messages. If the person’s own wording contains them, it asks for a revision before sending.
 
 A hosted Claude connection needs a separate approval to read a project. The member selects the fields and approves one version. The app can also read the project name, version and save time. Changing the version or revoking that permission stops future reads. Members can disconnect an app in **Connections**.

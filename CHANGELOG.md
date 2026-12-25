@@ -1,6 +1,19 @@
 # Changelog
 
-## 3.0.5 — Unreleased
+## 3.1.0 — 2026-12-25
+
+- “Save this” is now enough. Claude writes a short note from the current conversation, shows the exact text and its destination, and saves it only after you approve. Before, you had to supply the note.
+- The note holds the decision, its source and the next step. When the conversation has them, it adds key details, what’s done and what’s still open, so the work can continue in another AI or a later Claude chat.
+- Text you pasted and notes you resumed in the conversation count as part of it. The plugin now also tells Claude to leave out health and other sensitive personal details unless you ask for one.
+- Claude still never offers to save on its own. It takes nothing from its memory, earlier chats, conversation summaries or files. It never uses notes to build a profile or to change how Claude behaves in other chats.
+- A changed note is shown again and needs a new yes. No answer is not a yes.
+- When saving isn’t available, Claude says how to sign in or turn Save on before it writes a note, and offers a handoff to copy.
+- Resume also reports the key details, finished work and open questions a note holds.
+- On newer Conviviera accounts, a note you approve in Claude is kept straight away. On accounts made before this change, it may still wait in Review until you choose Keep. This depends on the account, not on the plugin version.
+- The README says that Save without Read stores notes Claude can’t find later, what changes when you always allow the Save tool, and how to take a kept note to another AI.
+- No change to the server address, permissions or tool names.
+
+## 3.0.5 — 2026-12-25
 
 - The listing icon is the SVG from 3.0.3 again. The Claude directory did not accept 3.0.4.
 - No change to the skills, wording, server address, permissions or tools.

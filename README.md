@@ -48,21 +48,21 @@ In a chat where you’ve settled something, this is enough.
 
 > Save this.
 
-Claude writes a short note from that conversation alone. It holds the decision, its source and the next step. When the conversation has them, it adds key details, what’s done and what’s still open, so the work can continue in another AI or a later Claude chat. A note might look like this.
+Claude writes a short note from that conversation alone, including text you pasted and notes you resumed there. It holds the decision, its source and the next step. When the conversation has them, it adds key details, what’s done and what’s still open, so the work can continue in another AI or a later Claude chat. A note might look like this.
 
 > **Pickup pilot**
 >
 > - Decision — Start with five invited testers.
-> - Source — My planning notes.
-> - Next step — Draft the store checklist.
-> - Key details — One store, two weeks.
+> - Source — My planning notes. A small group is easier to support.
+> - Next step — Draft the store checklist for staff, from order to handover.
+> - Key details — A trial of ordering online and collecting in store. One store, two weeks. Open sign-up was ruled out.
 > - Still open — The start date.
 
 You see the exact title, note and destination before anything is sent. Say yes to save it, ask for a change or cancel. A changed note is shown again and needs a new yes. Silence is not a yes.
 
 To pick the decision or its name, say so, as in “Save this decision as Pickup pilot.” You can also give your own wording. Claude uses it as written or asks you to revise it, and never changes it silently.
 
-The plugin tells Claude to leave out secrets, email addresses, phone numbers, file paths and other people’s messages. Check the preview too. Conviviera refuses a note with an email address, a phone number or a file path.
+The plugin tells Claude to leave out secrets, email addresses, phone numbers, file paths and other people’s messages. It also tells Claude to leave out health and other sensitive personal details, unless you ask for one. Conviviera also checks for email addresses, phone numbers and file paths and refuses a note when it finds one. It can miss some, so check the preview before you say yes.
 
 Claude writes a note only when you ask and never offers to save on its own. It does not take one from its memory, your earlier chats, conversation summaries or files. Notes are not used to build a profile of you or to change how Claude behaves in other chats.
 

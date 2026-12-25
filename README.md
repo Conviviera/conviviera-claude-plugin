@@ -24,7 +24,7 @@ On newer accounts with Save set to **When I ask**, a note you approve in Claude 
 
 You can change which notes wait in **Connections**. On newer accounts, choose **Review every note** to check them all first. On earlier accounts, turning review off may also let your other connections and automatic captures keep notes without review.
 
-Claude normally asks before it uses the Save tool. If you choose to always allow it, only Claude checks that you said yes before a note is sent. Leave that off when Claude works with files or web pages you don’t trust.
+Claude normally asks before it uses the Save tool. If you choose to always allow it, only Claude checks that you said yes before a note is sent. Don’t choose that if Claude works with files or web pages you don’t trust.
 
 ## Save this decision
 

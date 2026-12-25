@@ -1,6 +1,11 @@
 # Changelog
 
-## 3.0.3 — Unreleased
+## 3.0.4 — Unreleased
+
+- The directory listing icon is now a 512 px PNG. It is the same mark and green as before.
+- No change to the skills, wording, server address, permissions or tools.
+
+## 3.0.3 — 2026-12-24
 
 - Resume now handles “Where were we?” and “Pick up where we left off” when no project is named. Where Conviviera lists recent kept notes by title, Claude shows the titles and asks which one to continue. Until then it asks for a project name, as before.
 - A note found by its words, not by its name as written, is offered by title. Claude asks before opening it.

@@ -13,6 +13,16 @@
 - The README says that Save without Read stores notes Claude can’t find later, and how to take a kept note to another AI.
 - No change to the server address, permissions or tool names.
 
+## 3.0.5 — 2026-12-25
+
+- The listing icon is the SVG from 3.0.3 again. The Claude directory did not accept 3.0.4.
+- No change to the skills, wording, server address, permissions or tools.
+
+## 3.0.4 — 2026-12-25 (GitHub only)
+
+- The directory listing icon is now a 512 px PNG. It is the same mark and green as before.
+- No change to the skills, wording, server address, permissions or tools.
+
 ## 3.0.3 — 2026-12-24
 
 - Resume now handles “Where were we?” and “Pick up where we left off” when no project is named. Where Conviviera lists recent kept notes by title, Claude shows the titles and asks which one to continue. Until then it asks for a project name, as before.

@@ -1,11 +1,29 @@
 // Run with PLUGIN_ROOT pointing at the plugin. All HTTP requests are simulated.
 import assert from 'node:assert/strict';
+import { appendFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join } from 'node:path';
 import test from 'node:test';
 
 const origin = 'https://claude.ai';
 const issuer = 'https://connect.conviviera.com';
 const endpoint = issuer + '/mcp/sessions';
 const metadata = issuer + '/.well-known/oauth-protected-resource/mcp/sessions';
+
+for (const text of ['Type /mcp.', 'Run `claude /mcp`.', 'Use `save`/`resume`.', 'Like login2.php.', 'Like my_login.php.', 'At conviviera.com.', '[Help](page)', '[help]: page']) {
+  test(`a skill may not say: ${text}`, async t => {
+    const plugin = process.env.PLUGIN_ROOT;
+    const copy = mkdtempSync(join(tmpdir(), 'plugin-check-'));
+    t.after(() => {
+      process.env.PLUGIN_ROOT = plugin;
+      rmSync(copy, { recursive: true, force: true });
+    });
+    cpSync(plugin, copy, { recursive: true, filter: path => basename(path) !== '.git' });
+    appendFileSync(join(copy, 'skills/save/SKILL.md'), `\n${text}\n`);
+    process.env.PLUGIN_ROOT = copy;
+    await assert.rejects(import(`./sessions-smoke.mjs?text=${encodeURIComponent(text)}`), /the directory may refuse them/);
+  });
+}
 
 for (const [scenario, headers, failure] of [
   ['exposed challenge', { 'Access-Control-Expose-Headers': 'Retry-After, WWW-Authenticate' }],

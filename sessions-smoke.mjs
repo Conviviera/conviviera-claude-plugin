@@ -65,8 +65,9 @@ onlyFields(market, ['$schema', 'name', 'owner', 'metadata', 'plugins']);
 onlyFields(entry, [...sharedFields, 'source', 'category', 'tags']);
 
 // The directory refuses changed text in a live plugin while a skill has a web address, a command or a name that
-// looks like an address. It refused 3.1.0 for one link. It allows addresses in the README and the manifest links.
-const directoryRefuses = /https?:|www\.|\]\(|`\/|\b[a-z][a-z-]*\.(?:com|org|net|io|ai|dev|app|top|php|js|sh|json)\b/i;
+// looks like an address. It refused 3.1.0 for one link. So a skill has no slash, no dotted name and no Markdown
+// link. A false alarm costs a rewording, a miss costs a release. Addresses go in the README and manifest links.
+const directoryMayRefuse = /\/|\w\.[a-z]{2,}|\]\(|^\s*\[[^\]]+\]:/im;
 for (const [name, tool] of Object.entries(skills)) {
   const skill = read(`skills/${name}/SKILL.md`);
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(skill);
@@ -76,7 +77,7 @@ for (const [name, tool] of Object.entries(skills)) {
   const references = [...new Set(skill.match(/conviviera_[a-z][a-z_]+/g) ?? [])];
   assert.deepEqual(references, [tool], `${name} should call only its own session tool`);
   assert.doesNotMatch(skill, /\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
-  assert.doesNotMatch(skill, directoryRefuses, `The directory would refuse this text in ${name}.`);
+  assert.doesNotMatch(skill, directoryMayRefuse, `Keep links, commands and dotted names out of ${name}: the directory may refuse them.`);
 }
 const save = read('skills/save/SKILL.md');
 assert.match(save, /\bretry_key\b/);

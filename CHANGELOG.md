@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.1.0 — Unreleased
+
+- “Save this” is now enough. Claude writes a short note from the current conversation, shows the exact text and its destination, and saves it only after you approve. Before, you had to supply the note.
+- The note holds the decision, its source and the next step. When the conversation has them, it adds key details, what’s done and what’s still open, so the work can continue in another AI or a later Claude chat.
+- Claude still never offers to save on its own. It takes nothing from its memory, earlier chats, conversation summaries or files. It never uses notes to build a profile or to change how Claude behaves in other chats.
+- A changed note is shown again and needs a new yes. No answer is not a yes.
+- When saving isn’t available, Claude says how to sign in or turn Save on before it writes a note, and offers a handoff to copy.
+- Resume also reports the key details, finished work and open questions a note holds.
+- On newer Conviviera accounts, a note you approve in Claude is kept straight away. On accounts made before this change, it may still wait in Review until you choose Keep. This depends on the account, not on the plugin version.
+- The README says that Save without Read stores notes Claude can’t find later, and how to take a kept note to another AI.
+- No change to the server address, permissions or tool names.
+
 ## 3.0.3 — 2026-12-24
 
 - Resume now handles “Where were we?” and “Pick up where we left off” when no project is named. Where Conviviera lists recent kept notes by title, Claude shows the titles and asks which one to continue. Until then it asks for a project name, as before.

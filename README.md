@@ -4,7 +4,7 @@ Pick up where you left off.
 
 Ask for the next piece of work without repeating the backstory. Try “Draft the store checklist we agreed for Pickup pilot.” Claude can use the decision and source you kept and show which parts of the checklist are new suggestions.
 
-When you settle a project decision and a next step, tell Claude what to save. Claude shows that exact handoff and its private destination. Edit it, cancel or approve. If review is on, follow the link and choose **Keep**. You can also copy a handoff into any AI yourself.
+When you settle something in a chat, say “Save this.” Claude writes a short note from that conversation and shows you the exact text and its private destination. Say yes to save it, ask for a change or cancel. The note goes to Conviviera only after you say yes. You can also copy a handoff into any AI yourself.
 
 You need a Conviviera account, which you can create while you connect. Choose whether Claude can save on request, read your kept notes or both. Conviviera doesn’t monitor your chats or send notes to another AI on its own.
 
@@ -32,21 +32,43 @@ claude plugin update conviviera@conviviera
 2. Sign in to Conviviera. No account yet? Create one on that page. If you sign up by email, open the confirmation link in the same browser and choose a password. Either way you return to the permissions page.
 3. Save and Read both start **Off**. Choose **When I ask** for Save, **This app only** for Read, or both. Then choose **Connect**.
 
+Save alone stores notes Claude can’t find later. With both on, Claude can save now and pick up later in a new chat.
+
 To create your account first, start on the [Claude setup page](https://conviviera.com/connect/?app=claude).
 
-**This app only** reads notes kept from the same app. Claude and Claude Code count as separate apps. On a new account, saved notes wait in **Review** until you choose **Keep**. Pending notes expire after 30 days.
+**This app only** reads notes kept from the same app. Claude and Claude Code count as separate apps.
+
+On newer accounts with Save set to **When I ask**, a note you approve in Claude or Claude Code is kept straight away. On earlier accounts, it may wait in **Review** until you choose **Keep**. Claude tells you which. Pending notes expire after 30 days.
+
+You can change which notes wait in **Connections**. On newer accounts, choose **Review every note** to check them all first. On earlier accounts, turning review off may also let your other connections and automatic captures keep notes without review.
 
 ## Save this decision
 
-Write the handoff yourself. A short name, the decision, its source and the next step make it easy to resume.
+In a chat where you’ve settled something, this is enough.
 
-> Save this in Conviviera. Pickup pilot. Decision — Start with five invited testers. Source — My planning notes. Next step — Draft the store checklist.
+> Save this.
 
-Claude shows the exact note and destination before anything is sent. You can edit, cancel or approve. If the receipt says the note is pending, open **Review** in Conviviera and choose **Keep**. Until then, Claude can’t retrieve it. Unsure after a retry? Check **History** in **Notes** before saving again.
+Claude writes a short note from that conversation alone. It holds the decision, its source and the next step. When the conversation has them, it adds key details, what’s done and what’s still open, so the work can continue in another AI or a later Claude chat. A note might look like this.
 
-Leave out email addresses, phone numbers and file paths. Conviviera refuses a note that has them.
+> **Pickup pilot**
+>
+> - Decision — Start with five invited testers.
+> - Source — My planning notes.
+> - Next step — Draft the store checklist.
+> - Key details — One store, two weeks.
+> - Still open — The start date.
 
-Claude saves only the note you supply. It does not write one from your chat history, files or memory.
+You see the exact title, note and destination before anything is sent. Say yes to save it, ask for a change or cancel. A changed note is shown again and needs a new yes. Silence is not a yes.
+
+To pick the decision or its name, say so, as in “Save this decision as Pickup pilot.” You can also give your own wording. Claude uses it as written or asks you to revise it, and never changes it silently.
+
+The plugin tells Claude to leave out secrets, email addresses, phone numbers, file paths and other people’s messages. Check the preview too. Conviviera refuses a note with an email address, a phone number or a file path.
+
+Claude writes a note only when you ask and never offers to save on its own. It does not take one from its memory, your earlier chats, conversation summaries or files. Notes are not used to build a profile of you or to change how Claude behaves in other chats.
+
+If the note is pending, open **Review** in Conviviera and choose **Keep**. Until then, Claude can’t retrieve it. Unsure after a retry? Check **History** in **Notes** before saving again.
+
+If saving isn’t available, Claude explains how to sign in or turn Save on before it writes a note.
 
 ## Resume in a new chat
 
@@ -54,9 +76,9 @@ With Read on, open a fresh chat and use the name alone.
 
 > Resume Pickup pilot.
 
-Claude reports the saved decision, source and next step under **From your kept note**. Anything it drafts next appears under **Proposed by Claude**. If several notes match, choose which one to resume.
+Claude reports the saved decision, source and next step under **From your kept note**, with any key details, finished work and open questions the note holds. Anything it drafts next appears under **Proposed by Claude**. If several notes match, choose which one to resume.
 
-If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps even after you choose **Keep**. An empty search cannot tell you whether a note is waiting in **Review**.
+If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps, even kept ones. An empty search cannot tell you whether a note is waiting in **Review**.
 
 ## Copy a handoff
 
@@ -64,7 +86,9 @@ To switch apps yourself, ask in the chat that has the details.
 
 > Turn our decision into a handoff I can paste into another AI. Include the source and next step. Don’t save it.
 
-Claude writes the handoff in the chat and sends nothing. Check the text and paste it yourself. This does not give the other AI access to your saved work.
+Claude writes the handoff in the chat and sends nothing. Check the text and paste it yourself.
+
+To take a kept note to another AI, open it in **Notes** on Conviviera, choose **Copy handoff** and paste the text into the other AI. Pasting does not give that AI access to your saved work.
 
 ## Share a project with hosted Claude
 
@@ -74,6 +98,6 @@ Each approval includes the project name, version, save time and the fields you s
 
 ## Privacy
 
-The plugin installs no automatic hooks. Conviviera receives a note you approve, a short search or a project name. Leave out secrets and other people's messages.
+The plugin installs no automatic hooks. Conviviera receives a note you approve, a short search or a project name. It does not receive the conversation the note came from. Claude writes a note only when you ask, from the current conversation alone. Check each preview for secrets and other people’s messages before you say yes.
 
 **This app only** includes other connections from the same app. To read across apps, you can choose **All apps** on the receiving connection in **Connections**. That allows it to read kept notes from every connected app. Projects still need separate approval. Text retrieved in Claude goes to Anthropic for processing. Change permissions or disconnect in **Connections**.

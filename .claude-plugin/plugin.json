@@ -2,7 +2,7 @@
   "name": "conviviera",
   "displayName": "Conviviera",
   "description": "Pick up where you left off. Save a decision, its source and the next step privately when you ask, then resume in a fresh Claude conversation or copy a handoff into another AI.",
-  "version": "3.0.5",
+  "version": "3.1.0",
   "author": {
     "name": "Conviviera Corp.",
     "url": "https://conviviera.com"

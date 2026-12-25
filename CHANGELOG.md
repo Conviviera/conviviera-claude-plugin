@@ -10,7 +10,7 @@
 - When saving isn’t available, Claude says how to sign in or turn Save on before it writes a note, and offers a handoff to copy.
 - Resume also reports the key details, finished work and open questions a note holds.
 - On newer Conviviera accounts, a note you approve in Claude is kept straight away. On accounts made before this change, it may still wait in Review until you choose Keep. This depends on the account, not on the plugin version.
-- The README says that Save without Read stores notes Claude can’t find later, and how to take a kept note to another AI.
+- The README says that Save without Read stores notes Claude can’t find later, what changes when you always allow the Save tool, and how to take a kept note to another AI.
 - No change to the server address, permissions or tool names.
 
 ## 3.0.5 — 2026-12-25

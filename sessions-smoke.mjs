@@ -64,8 +64,10 @@ assert.doesNotMatch(icon, /<script|\bon[a-z]+=|href=/i, 'Keep the icon a plain d
 onlyFields(market, ['$schema', 'name', 'owner', 'metadata', 'plugins']);
 onlyFields(entry, [...sharedFields, 'source', 'category', 'tags']);
 
-// Save links one page, where a member turns Save on. Any other address, or this link twice, still fails.
-const settingsLink = '[Manage access](https://conviviera.com/calendar/settings/)';
+// The directory refuses changed text in a live plugin while a skill has a web address, a command or a name that
+// looks like an address. It refused 3.1.0 for one link. So a skill has no slash, no dotted name and no Markdown
+// link. A false alarm costs a rewording, a miss costs a release. Addresses go in the README and manifest links.
+const directoryMayRefuse = /\/|\w\.[a-z]{2,}|\]\(|^\s*\[[^\]]+\]:/im;
 for (const [name, tool] of Object.entries(skills)) {
   const skill = read(`skills/${name}/SKILL.md`);
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(skill);
@@ -74,8 +76,8 @@ for (const [name, tool] of Object.entries(skills)) {
   assert.doesNotMatch(frontmatter[1], /^(?:allowed-tools|hooks|context|agent):/m);
   const references = [...new Set(skill.match(/conviviera_[a-z][a-z_]+/g) ?? [])];
   assert.deepEqual(references, [tool], `${name} should call only its own session tool`);
-  const text = name === 'save' ? skill.replace(settingsLink, '') : skill;
-  assert.doesNotMatch(text, /https?:\/\/|\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
+  assert.doesNotMatch(skill, /\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
+  assert.doesNotMatch(skill, directoryMayRefuse, `Keep links, commands and dotted names out of ${name}: the directory may refuse them.`);
 }
 const save = read('skills/save/SKILL.md');
 assert.match(save, /\bretry_key\b/);

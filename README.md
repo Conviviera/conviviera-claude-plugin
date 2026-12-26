@@ -80,7 +80,7 @@ With Read on, open a fresh chat and use the name alone.
 
 Claude reports the saved decision, source and next step under **From your kept note**, with any key details, finished work and open questions the note holds. Anything it drafts next appears under **Proposed by Claude**. If several notes match, choose which one to resume.
 
-If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps, even kept ones. If notes from this connection still wait for **Keep**, Claude tells you how many and links to **Review**. It can’t tell whether one of them is the note you want.
+If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps, even kept ones, and notes you wrote on Notes. If notes from this connection still wait for **Keep**, Claude tells you how many and links to **Review**. It can’t tell whether one of them is the note you want.
 
 ## Copy a handoff
 
@@ -102,4 +102,4 @@ Each approval includes the project name, version, save time and the fields you s
 
 The plugin installs no automatic hooks. Conviviera receives a note you approve, a short search or a project name. It does not receive the conversation the note came from. Claude writes a note only when you ask, from the current conversation alone. Check each preview for secrets and other people’s messages before you say yes.
 
-**This app only** includes other connections from the same app. To read across apps, you can choose **All apps** on the receiving connection in **Connections**. That allows it to read kept notes from every connected app. Projects still need separate approval. Text retrieved in Claude goes to Anthropic for processing. Change permissions or disconnect in **Connections**.
+**This app only** includes other connections from the same app. To read across apps, you can choose **All apps** on the receiving connection in **Connections**. That allows it to read kept notes from every connected app and notes you write yourself on Notes. Projects still need separate approval. Text retrieved in Claude goes to Anthropic for processing. Change permissions or disconnect in **Connections**.

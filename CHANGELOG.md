@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.3 — 2026-12-26
+
+- Resume now knows that you can write a note on Conviviera’s Notes page, without an AI. If it can’t find a note, it asks which app saved it or whether you wrote it there.
+- It suggests **All apps** only for a note from another app or one you wrote yourself, and says what that choice lets it read.
+- The README says the same about **All apps** and **This app only**.
+- No change to how a note is written, shown, approved or saved, or to the server address, permissions or tool names.
+
 ## 3.1.2 — 2026-12-25
 
 - When a search finds nothing, Resume now passes on how many notes from this connection still wait for **Keep**, with the link to Review. Before, it said only that nothing was found.

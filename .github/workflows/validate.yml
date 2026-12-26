@@ -34,7 +34,7 @@ jobs:
       - name: Fetch the package check and Claude directory candidate
         env:
           CHECKS_REVISION: 64154ae7dbfaed177122f581008b9242f0a9d7cf
-          DIRECTORY_REVISION: 9dbad2eccfb28d4282bc9ca64d473177126506e8
+          DIRECTORY_REVISION: eebdedfb56e8b8ef2a903bab1021380ea657df9e
         shell: bash
         run: |
           set -euo pipefail

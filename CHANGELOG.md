@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.2.0 — Unreleased
+
+- Save now follows the saving option you choose for each connection in **Connections**. Before, the plugin told Claude never to offer a note, whatever you had chosen.
+- **Ask me before saving**: Claude can offer a note once when you settle an important decision with a next step. You approve the preview once.
+- **Only save when I ask**: Claude never offers and saves only when you ask.
+- **Automatically save important conversations**: only if you turn it on, Claude can send a short note of the decision, source and next step without a preview. This happens only in a chat, when Claude itself uses the Save tool. Nothing runs in the background, and Claude can miss a decision.
+- A connection that has none of these options yet keeps its earlier rules. Claude saves only when you ask.
+- In the Claude app, Claude asks Conviviera for the current option before it offers or saves and again right before it sends. In Claude Code, it reads the option from the Save tool. It tells Conviviera why each note was saved and never retries a refused save another way.
+- Titles are exact. Claude uses the title you give, or the chat’s own title when it can see it, and never guesses, shortens or makes one up. Without a title it shows the note with a blank title and asks for “Save as” followed by the exact title, which also approves the note. The note itself carries the project name, so Resume by project still works.
+- When a note is kept, Claude says it is on your Calendar and shows the link. When Conviviera says nothing was saved, Claude says so and points to **Connections**.
+- Resume no longer treats a newer note as a correction because of its date. It follows a correction only when a note states it, asks when notes disagree and keeps each decision with its source. It says the owner edited a note only when Conviviera says so.
+- Resume reads the whole note before it quotes it, because a search result can be cut short. It says that the search looks for the name as one phrase.
+- The listing and README no longer say that Claude saves only when you ask.
+- No change to the server address, permissions or tool names. The skills still hold no web address and no typed command.
+
 ## 3.1.3 — 2026-12-26
 
 - Resume now knows that you can write a note on Conviviera’s Notes page, without an AI. If it can’t find a note, it asks which app saved it or whether you wrote it there.

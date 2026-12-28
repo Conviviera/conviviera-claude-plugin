@@ -4,15 +4,15 @@ Pick up where you left off.
 
 Ask for the next piece of work without repeating the backstory. Try “Draft the store checklist we agreed for Pickup pilot.” Claude can use the decision and source you kept and show which parts of the checklist are new suggestions.
 
-When you settle something in a chat, say “Save this.” Claude writes a short note from that conversation and shows you the exact text and its private destination. Say yes to save it, ask for a change or cancel. The note goes to Conviviera only after you say yes. You can also copy a handoff into any AI yourself.
+When you settle something in a chat, say “Save this.” Claude writes a short note from that conversation and shows you the exact text and its private destination. Say yes to save it, ask for a change or cancel. If you choose so, Claude can also offer a note when you settle an important decision. Unless you turn on automatic notes, nothing goes to Conviviera until you say yes. You can also copy a handoff into any AI yourself.
 
-You need a Conviviera account, which you can create while you connect. Choose whether Claude can save on request, read your kept notes or both. Conviviera doesn’t monitor your chats or send notes to another AI on its own. If you installed version 2, update the plugin first, then sign in again.
+You need a Conviviera account, which you can create while you connect. Choose whether Claude can save notes, read your kept notes or both. Conviviera doesn’t monitor your chats or send notes to another AI on its own. If you installed version 2, update the plugin first, then sign in again.
 
 ## Connect
 
 1. In Claude, choose **Add**, then **Finish setup**. Confirm the supplied connector and choose **Connect**. In Claude Code, run `/mcp`, select the Conviviera server and choose **Authenticate**.
 2. Sign in to Conviviera. No account yet? Create one on that page. If you sign up by email, open the confirmation link in the same browser and choose a password. Either way you return to the permissions page.
-3. Save and Read both start **Off**. Choose **When I ask** for Save, **This app only** for Read, or both. Then choose **Connect**.
+3. Save and Read both start **Off**. Turn Save **On**, choose **This app only** for Read, or both. Then choose **Connect**.
 
 Save alone stores notes Claude can’t find later. With both on, Claude can save now and pick up later in a new chat.
 
@@ -20,9 +20,19 @@ To create your account first, go to conviviera.com/connect and choose **Claude s
 
 **This app only** reads notes kept from the same app. Claude and Claude Code count as separate apps.
 
-On newer accounts with Save set to **When I ask**, a note you approve in Claude or Claude Code is kept straight away. On earlier accounts, it may wait in **Review** until you choose **Keep**. Claude tells you which. Pending notes expire after 30 days.
+## Choose when Claude saves
 
-You can change which notes wait in **Connections**. On newer accounts, choose **Review every note** to check them all first. On earlier accounts, turning review off may also let your other connections and automatic captures keep notes without review.
+A new connection with Save on starts with **Ask me before saving**. You can change the option for each connection in **Connections**.
+
+- **Ask me before saving.** Claude can offer a note once when you settle an important decision with a next step. It also writes one when you ask. Either way you see the preview and approve it once.
+- **Only save when I ask.** Claude never offers. It writes a note only when you ask, and you approve the preview once.
+- **Automatically save important conversations.** This is off unless you turn it on. Claude can then send a short note of a decision, its source and the next step without a preview. It does so only inside a chat, when Claude itself decides the decision is important and uses the Save tool. Nothing watches your chats or runs in the background, Claude can miss a decision, and Claude may still ask your permission to use the tool. An automatic note needs the chat’s exact title, so Claude may ask for it or skip the note. When you ask for a note yourself, you still get a preview.
+
+The plugin follows the option Conviviera reports for the connection each time. A connection made before these options existed keeps its earlier rules until you choose one. Until then Claude saves only when you ask.
+
+Once a connection has one of these options, a note you approve is kept straight away and appears on your Calendar. A connection on its earlier rules may hold the note in **Review** until you choose **Keep**. Claude tells you which. Pending notes expire after 30 days.
+
+For a connection on its earlier rules, you can change which notes wait in **Connections**. On newer accounts, choose **Review every note** to check them all first. On earlier accounts, turning review off may also let your other connections and automatic captures keep notes without review.
 
 Claude normally asks before it uses the Save tool. If you choose to always allow it, only Claude checks that you said yes before a note is sent. Don’t choose that if Claude works with files or web pages you don’t trust.
 
@@ -44,13 +54,15 @@ Claude writes a short note from that conversation alone, including text you past
 
 You see the exact title, note and destination before anything is sent. Say yes to save it, ask for a change or cancel. A changed note is shown again and needs a new yes. Silence is not a yes.
 
+The title is the one you give, or the chat’s own title when Claude can see it. Claude doesn’t guess, shorten or make up a title. If it has none, it shows the note with a blank title and asks you to reply “Save as” followed by the exact title. That one reply names the note and approves it. The note itself carries the project name, so you can still resume by project.
+
 To pick the decision or its name, say so, as in “Save this decision as Pickup pilot.” You can also give your own wording. Claude uses it as written or asks you to revise it, and never changes it silently.
 
 The plugin tells Claude to leave out secrets, email addresses, phone numbers, file paths and other people’s messages. It also tells Claude to leave out health and other sensitive personal details, unless you ask for one. Conviviera also checks for email addresses, phone numbers and file paths and refuses a note when it finds one. It can miss some, so check the preview before you say yes.
 
-Claude writes a note only when you ask and never offers to save on its own. It does not take one from its memory, your earlier chats, conversation summaries or files. Notes are not used to build a profile of you or to change how Claude behaves in other chats.
+Whether Claude offers a note depends on the option you chose. With **Only save when I ask** it never offers. Claude does not take a note from its memory, your earlier chats, conversation summaries or files. Notes are not used to build a profile of you or to change how Claude behaves in other chats.
 
-If the note is pending, open **Review** in Conviviera and choose **Keep**. Until then, Claude can’t retrieve it. Unsure after a retry? Check **History** in **Notes** before saving again.
+If the note is kept, Claude says so and shows the link to it on your Calendar. If the note is pending, open **Review** in Conviviera and choose **Keep**. Until then, Claude can’t retrieve it. Unsure after a retry? Check **History** in **Notes** before saving again.
 
 If saving isn’t available, Claude explains how to sign in or turn Save on before it writes a note.
 
@@ -60,7 +72,9 @@ With Read on, open a fresh chat and use the name alone.
 
 > Resume Pickup pilot.
 
-Claude reports the saved decision, source and next step under **From your kept note**, with any key details, finished work and open questions the note holds. Anything it drafts next appears under **Proposed by Claude**. If several notes match, choose which one to resume.
+Use the project name or the note’s title as it was saved. Claude searches for it as one phrase, so a reworded name may find nothing.
+
+Claude reports the saved decision, source and next step under **From your kept note**, with any key details, finished work and open questions the note holds. Anything it drafts next appears under **Proposed by Claude**. If several notes match, choose which one to resume. If notes disagree, Claude points that out and asks. It doesn’t assume the newer one is right.
 
 If you see no match, try the app that saved the note on the same account. **This app only** hides notes from other apps, even kept ones, and notes you wrote on Notes. If notes from this connection still wait for **Keep**, Claude tells you how many and links to **Review**. It can’t tell whether one of them is the note you want.
 
@@ -82,6 +96,6 @@ Each approval includes the project name, version, save time and the fields you s
 
 ## Privacy
 
-The plugin installs no automatic hooks. Conviviera receives a note you approve, a short search or a project name. It does not receive the conversation the note came from. Claude writes a note only when you ask, from the current conversation alone. Check each preview for secrets and other people’s messages before you say yes.
+The plugin installs no automatic hooks. Conviviera receives a note you approve, a short search or a project name. If you turned on automatic notes, it also receives the short notes Claude sends in a chat. It does not receive the conversation a note came from. Claude writes a note from the current conversation alone, when you ask or as your saving option allows. Check each preview for secrets and other people’s messages before you say yes.
 
 **This app only** includes other connections from the same app. To read across apps, you can choose **All apps** on the receiving connection in **Connections**. That allows it to read kept notes from every connected app and notes you write yourself on Notes. Projects still need separate approval. Text retrieved in Claude goes to Anthropic for processing. Change permissions or disconnect in **Connections**.

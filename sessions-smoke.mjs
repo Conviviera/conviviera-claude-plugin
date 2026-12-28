@@ -78,11 +78,29 @@ for (const [name, tool] of Object.entries(skills)) {
   assert.deepEqual(references, [tool], `${name} should call only its own session tool`);
   assert.doesNotMatch(skill, /\b(?:Bash|WebFetch)\s*\(/i, 'Keep the skill inside its own connector.');
   assert.doesNotMatch(skill, directoryMayRefuse, `Keep links, commands and dotted names out of ${name}: the directory may refuse them.`);
+  assert.doesNotMatch(skill, /https?:|\bwww\b|\bmailto:/i, `Keep every link out of ${name}.`);
 }
 const save = read('skills/save/SKILL.md');
 assert.match(save, /\bretry_key\b/);
-assert.match(save, /write a note only when the person asks to save/i, 'Save writes a note only on request.');
-assert.match(save, /never offer to save unprompted/i, 'Save is never offered.');
+// The person chooses in Connections when a connection may save. The skill follows that choice and never its own
+// wording: hosted Claude asks the service, Claude Code reads the reasons the save tool lists.
+assert.match(save, /\bsave_reason\b/, 'Every save names its reason.');
+assert.match(save, /\bget_saving_preference\b/, 'Hosted Claude asks the service for the saving choice.');
+assert.match(save, /call it with no arguments before any offer, automatic save or requested preview[^.!?]*again right before sending/i,
+  'Check the saving choice before an offer or a save and again before sending.');
+for (const choice of ['Ask me before saving', 'Only save when I ask', 'Automatically save important conversations']) {
+  assert.ok(save.includes(`**${choice}**`), `Save names the choice ${choice}.`);
+}
+for (const reason of ['approved', 'requested', 'automatic']) assert.ok(save.includes('`' + reason + '`'), `Save names the reason ${reason}.`);
+assert.match(save, /\*\*Only save when I ask\.\*\*[^\n]*\bNever offer\b/, 'Only save when I ask is never offered.');
+assert.match(save, /\*\*Anything else\.\*\*[^\n]*\bNever offer\b/, 'An unknown or earlier choice saves on request only.');
+assert.match(save, /never send it again with another reason/i, 'A refusal is never retried under another reason.');
+assert.match(save, /never guess a title/i, 'Save never guesses a title.');
+assert.match(save, /Save as \[exact chat title\]/, 'A missing title is supplied with the approval.');
+assert.match(save, /without a receipt, never say a note was saved/i, 'Save reports only a receipt.');
+assert.match(save, /never claim a failed save succeeded/i);
+assert.match(save, /every save is a tool call you make in this conversation/i,
+  'Automatic means Claude sends the note in the conversation, nothing else.');
 assert.match(save, /write it from this conversation alone/i, 'Save uses only the current conversation.');
 assert.match(save, /never read[^.!?]*memory[^.!?]*earlier chats[^.!?]*summaries[^.!?]*files/i,
   'Save must not take a note from Claude memory, earlier chats, summaries or files.');
@@ -90,7 +108,10 @@ assert.match(save, /never use notes to build a profile[^.!?]*behavior across ses
 assert.match(save, /show the exact title and note/i, 'The person must see the exact text.');
 assert.match(save, /wait for explicit confirmation[^.!?]*preview[^.!?]*destination/i, 'Save needs approval of that text and destination.');
 assert.match(save, /unanswered, dismissed, timed-out or automatic answer is not approval/i, 'Silence is not approval.');
-assert.match(read('skills/resume/SKILL.md'), /\bref\b/i);
+const resume = read('skills/resume/SKILL.md');
+assert.match(resume, /\bref\b/i);
+assert.match(resume, /a newer date alone does not prove a correction/i, 'Resume never picks a decision by date.');
+assert.match(resume, /never answer from a clipped excerpt/i, 'Resume reads the whole note before it answers.');
 console.log('Passed sessions package, manifest, connector and skill checks.');
 
 // The publisher scans the repository root. Compare its distribution branch to the tested source.

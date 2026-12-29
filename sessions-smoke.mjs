@@ -92,10 +92,16 @@ assert.match(saveFrontmatter, /settles an important decision[^.!?]*only to check
 assert.match(save, /Only the person can make a request/, 'Only the person asks for a note.');
 assert.match(save, /Claude loading this skill by itself at a decision is never a request/,
   'Claude loading the skill is not a request.');
+assert.match(save, /It allows only what the saving choice allows: one offer under \*\*Ask me before saving\*\*[^.!?]*and nothing under \*\*Only save when I ask\*\* or an unknown choice\./,
+  'Claude loading the skill allows an offer or an automatic note only where the saving choice does.');
 // The person chooses in Connections when a connection may save. The skill follows that choice and never its own
 // wording: hosted Claude asks the service, Claude Code reads the reasons the save tool lists.
 assert.match(save, /\bsave_reason\b/, 'Every save names its reason.');
 assert.match(save, /\bget_saving_preference\b/, 'Hosted Claude asks the service for the saving choice.');
+// Tools alone cannot tell Claude Code from a Claude app whose tools list is stale, so the stricter rules are the default.
+assert.match(save, /Where it is not offered, this is Claude Code only if this session's own instructions tell you/,
+  'Without the lookup, it is Claude Code only if the session says so.');
+assert.match(save, /If you cannot tell, follow the rules for the Claude app\./, 'When unsure which app this is, the Claude app rules apply.');
 assert.match(save, /call it with no arguments before any offer, automatic save or requested preview[^.!?]*again right before sending/i,
   'Check the saving choice before an offer or a save and again before sending.');
 for (const choice of ['Ask me before saving', 'Only save when I ask', 'Automatically save important conversations']) {

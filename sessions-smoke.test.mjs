@@ -1,6 +1,6 @@
 // Run with PLUGIN_ROOT pointing at the plugin. All HTTP requests are simulated.
 import assert from 'node:assert/strict';
-import { appendFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import test from 'node:test';
@@ -22,6 +22,29 @@ for (const text of ['Type /mcp.', 'Run `claude /mcp`.', 'Use `save`/`resume`.', 
     appendFileSync(join(copy, 'skills/save/SKILL.md'), `\n${text}\n`);
     process.env.PLUGIN_ROOT = copy;
     await assert.rejects(import(`./sessions-smoke.mjs?text=${encodeURIComponent(text)}`), /the directory may refuse them/);
+  });
+}
+
+// The owner's rules of 28 December 2026: one title rule for both apps, and automatic saving is not advertised.
+for (const [name, file, text, failure] of [
+  ['a skill may not bring back the fixed reply for a missing title', 'skills/save/SKILL.md', 'Ask for \u201cSave as [exact chat title]\u201d.', /no longer split by app/],
+  ['the README may not promote automatic saving', 'README.md', 'Turn on **Automatically save important conversations** and Claude saves for you.', /not tested in Claude/],
+  ['the changelog may not promote automatic saving', 'CHANGELOG.md', 'Claude now sends automatic notes.', /not tested in Claude/],
+  ['a skill description may not mention automatic saving', 'skills/resume/SKILL.md', null, /must not advertise automatic saving/],
+]) {
+  test(name, async t => {
+    const plugin = process.env.PLUGIN_ROOT;
+    const copy = mkdtempSync(join(tmpdir(), 'plugin-check-'));
+    t.after(() => {
+      process.env.PLUGIN_ROOT = plugin;
+      rmSync(copy, { recursive: true, force: true });
+    });
+    cpSync(plugin, copy, { recursive: true, filter: path => basename(path) !== '.git' });
+    const target = join(copy, file);
+    if (text) appendFileSync(target, `\n${text}\n`);
+    else writeFileSync(target, readFileSync(target, 'utf8').replace(/^description: /m, 'description: Saves automatically. '));
+    process.env.PLUGIN_ROOT = copy;
+    await assert.rejects(import(`./sessions-smoke.mjs?rule=${encodeURIComponent(name)}`), failure);
   });
 }
 

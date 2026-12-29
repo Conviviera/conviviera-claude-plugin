@@ -117,21 +117,29 @@ assert.match(save, /\*\*Neither\.\*\*[^\n]*\bNever offer and never save automati
 assert.match(save, /\*\*Neither\.\*\*[^\n]*Claude app whenever `get_saving_preference` is not offered[^\n]*Treat the choice as unknown/,
   'In the Claude app without the lookup, listed reasons are unknown.');
 assert.match(save, /never send it again with another reason/i, 'A refusal is never retried under another reason.');
-assert.match(save, /never guess a title/i, 'Save never guesses a title.');
-assert.match(save, /Save as \[exact chat title\]/, 'A missing title is supplied with the approval.');
-assert.match(save, /Never present it as this chat's title/, 'A suggested title in Claude Code is never called the chat title.');
-// Claude Code has no chat title. A short title is the rule there in every saving choice, also when the save tool's
-// title description is the automatic one. The blank title comes back only where the tool forbids a suggestion.
-assert.match(save, /In Claude Code there is no chat title to copy, so a short title of your own is the rule\./,
-  'In Claude Code a short title is the rule.');
-assert.match(save, /It overrides this rule only where it forbids a suggested title or demands this chat's exact title\./,
-  'The save tool overrides the Claude Code title rule only by forbidding a suggestion or demanding the exact chat title.');
+// One title rule for the Claude app and Claude Code: the title the person gave or confirmed, else the chat's visible
+// title, else a short suggestion the person sees in the preview and can change. Claude never sends a title unseen.
+assert.match(save, /Use the title the person gave or confirmed, as written\./, 'A given or confirmed title is used as written.');
+assert.match(save, /When there is no such title, suggest a short one in the preview\. This is the same in the Claude app and in Claude Code\./,
+  'Without a title, Claude suggests a short one in the preview, in both apps.');
+assert.match(save, /Never send a title of your own that the person has not seen and approved\./,
+  'Claude never sends a title of its own unseen.');
 assert.match(save, /Put a short title of your own for the work in the preview[^.!?]*whichever saving choice the connection has\./,
-  'A requested note or an offer in Claude Code gets a suggested title in every saving choice.');
-assert.match(save, /Use the blank title rule of the Claude app only where that description forbids a suggested title or demands this chat's exact title\./,
-  'In Claude Code the blank title is the exception.');
-assert.match(save, /\*\*An automatic note\.\*\* Use a short factual title of your own that is safe to store\. Only where that description forbids one/,
-  'An automatic note in Claude Code gets a short title unless the tool forbids one.');
+  'A requested note or an offer gets a suggested title in every saving choice.');
+assert.match(save, /Say that the title is your suggestion and that the person can change it\./,
+  'The person is told the title is a suggestion they can change.');
+assert.match(save, /Never present it as this chat's title/, 'A suggested title is never called the chat title.');
+assert.match(save, /and a changed title is shown again\./, 'A changed title is shown again.');
+assert.doesNotMatch(save, /Save as \[exact chat title\]|In the Claude app, never guess a title|In Claude Code there is no chat title/,
+  'The title rule is no longer split by app, and a missing title is not asked for with a fixed reply.');
+// A note without a preview cannot carry a suggestion, so it needs a title the person gave or the chat's own.
+assert.match(save, /\*\*An automatic note\.\*\* It has no preview, so it cannot carry a suggested title\.[^\n]*send nothing\./,
+  'An automatic note never gets a title the person has not seen.');
+// The service or the save tool can still forbid a suggestion. Then the title stays blank until the person gives one.
+assert.match(save, /They override a suggested title only where they forbid one or demand this chat's exact title\./,
+  'The service overrides a suggested title only by forbidding one or demanding the exact chat title.');
+assert.match(save, /A bare yes or \*\*Save\*\* does not approve a preview with a blank title\./,
+  'A blank title is never approved by a bare yes.');
 assert.match(save, /When the preview is a question with choices, put those words inside the question with the title/,
   'The words that the title is a suggestion go inside the question.');
 assert.match(save, /without a receipt, never say a note was saved/i, 'Save reports only a receipt.');
@@ -149,6 +157,34 @@ const resume = read('skills/resume/SKILL.md');
 assert.match(resume, /\bref\b/i);
 assert.match(resume, /a newer date alone does not prove a correction/i, 'Resume never picks a decision by date.');
 assert.match(resume, /never answer from a clipped excerpt/i, 'Resume reads the whole note before it answers.');
+// The number of notes waiting for Keep belongs to an empty result only, never to a list of notes found by their words.
+assert.match(resume, /a list of notes found by their words is not an empty result\. Expect no number of notes waiting for \*\*Keep\*\* with it and report none\./,
+  'Resume gives no waiting count with a list of notes found by their words.');
+assert.match(resume, /If that empty result counts notes saved from this connection that wait for \*\*Keep\*\*/,
+  'The waiting count comes with an empty result only.');
+// Conviviera hides the recall tool when Read is off, in the Claude app and in Claude Code.
+assert.match(resume, /is not offered in this conversation, say[^.!?]*Read may be off for this connection in \*\*Connections\*\*\./,
+  'Without the recall tool, Resume says Read may be off in Connections.');
+// Automatic saving is not tested in Claude yet. Descriptions never mention it. The README and changelog may name it
+// only on a line that says it is not tested. The skills still follow whatever choice the service reports.
+function untestedAutomatic(text, where) {
+  for (const line of text.split(/\r?\n/)) {
+    if (/automatic(?:ally)?\s+(?:sav|notes?\b|option)/i.test(line)) {
+      assert.match(line, /\bnot tested in Claude\b/, `${where} names automatic saving without saying it is not tested in Claude: ${line.slice(0, 80)}`);
+    }
+  }
+  assert.doesNotMatch(text, /turn(?:ed)? on automatic|turn it on\. Claude can then send/i, `${where} must not promote automatic saving.`);
+}
+const resumeFrontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(resume)[1];
+for (const [where, text] of [['The Save skill description', saveFrontmatter], ['The Resume skill description', resumeFrontmatter],
+  ['The plugin description', plugin.description], ['The marketplace description', market.metadata.description]]) {
+  assert.doesNotMatch(text, /automatic/i, `${where} must not advertise automatic saving.`);
+}
+untestedAutomatic(read('README.md'), 'The README');
+untestedAutomatic(read('CHANGELOG.md'), 'The changelog');
+const titleInReadme = /If there is none, Claude suggests a short title in the preview and says it is a suggestion\./;
+assert.match(read('README.md'), titleInReadme, 'The README states the one title rule.');
+assert.doesNotMatch(read('README.md'), /blank title/i, 'The README no longer describes a blank title.');
 console.log('Passed sessions package, manifest, connector and skill checks.');
 
 // The publisher scans the repository root. Compare its distribution branch to the tested source.
@@ -168,6 +204,9 @@ if (process.env.DIRECTORY_ROOT) {
   const description = shipped('README.md');
   assert.ok(description.trim().split(/\s+/).length >= 40, 'Directory listing requires a description.');
   assert.doesNotMatch(description, /https?:\/\/|\x60\x60\x60|\/conviviera:/i, 'Use plain-language examples in the listing.');
+  untestedAutomatic(description, 'The directory listing');
+  assert.match(description, titleInReadme, 'The directory listing states the one title rule.');
+  assert.doesNotMatch(description, /blank title/i, 'The directory listing no longer describes a blank title.');
   console.log('Passed directory inventory, listing, and source comparison.');
 }
 

@@ -45,7 +45,7 @@ A new connection with Save on starts with **Ask me before saving**. You can chan
 - **Ask me before saving.** Claude can offer a note once when you settle an important decision with a next step. It also writes one when you ask. Either way you see the preview and approve it once.
 - **Only save when I ask.** Claude never offers. It writes a note only when you ask, and you approve the preview once.
 
-Conviviera has a third option, **Automatically save important conversations**. It is not tested in Claude or Claude Code yet, so don’t rely on it here. If you choose it anyway, Claude may send a short note of a decision without a preview, or it may send nothing. It sends an automatic note only with a title you gave or the chat’s own title. Nothing watches your chats or runs in the background. When you ask for a note yourself, you still get a preview.
+Conviviera has a third option, **Automatically save important conversations**. It is not tested in Claude or Claude Code yet, so don’t rely on it here. If you choose it anyway, Claude may send a short note of a decision without a preview, or it may send nothing. An automatic note gets the title you gave or the chat’s own title. If there is none, Claude gives it a short title and tells you. Nothing watches your chats or runs in the background. When you ask for a note yourself, you still get a preview.
 
 The plugin follows the option Conviviera reports for the connection each time. In the Claude app, Claude asks for it before each note. In Claude Code it reads the option from the Save tool, so a changed option applies after you refresh the tools list or start a new session. A connection made before these options existed keeps its earlier rules until you choose one. Until then Claude saves only when you ask.
 
@@ -73,7 +73,7 @@ Claude writes a short note from that conversation alone, including text you past
 
 You see the exact title, note and destination before anything is sent. Say yes to save it, ask for a change or cancel. A changed note is shown again and needs a new yes. Silence is not a yes.
 
-The title is the one you give or confirm, or the chat’s own title when Claude can see it. If there is none, Claude suggests a short title in the preview and says it is a suggestion. You can change it before you say yes. Claude never calls its suggestion the chat’s title. This is the same in the Claude app and in Claude Code. The note itself carries the project name, so you can still resume by project.
+The title is the one you give or confirm, or the chat’s own title when Claude can see it. If there is none, Claude suggests a short title in the preview and says it is a suggestion. You can change it before you say yes. Claude never calls its suggestion the chat’s title. The plugin gives Claude this rule in the Claude app and in Claude Code alike. Where Conviviera asks for the chat’s exact title instead, Claude leaves the title blank and asks you for it. The note itself carries the project name, so you can still resume by project.
 
 To pick the decision or its name, say so, as in “Save this decision as Pickup pilot.” You can also give your own wording. Claude uses it as written or asks you to revise it, and never changes it silently.
 

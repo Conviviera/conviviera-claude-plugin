@@ -31,6 +31,11 @@ for (const [name, file, text, failure] of [
   ['the README may not promote automatic saving', 'README.md', 'Turn on **Automatically save important conversations** and Claude saves for you.', /not tested in Claude/],
   ['the changelog may not promote automatic saving', 'CHANGELOG.md', 'Claude now sends automatic notes.', /not tested in Claude/],
   ['a skill description may not mention automatic saving', 'skills/resume/SKILL.md', null, /must not advertise automatic saving/],
+  ['the changelog may not say Claude saves automatically', 'CHANGELOG.md', '- Claude now saves automatically at each important decision.', /not tested in Claude/],
+  ['the README may not promote a note with no preview', 'README.md', 'Claude can also save important decisions on its own, with no preview.', /not tested in Claude/],
+  ['the security policy may not say automatic saving is proven', 'SECURITY.md', 'Automatic saving is proven in Claude.', /not tested in Claude/],
+  ['a line that says not tested may not also say proven', 'SECURITY.md', 'Automatic saving is not tested in Claude Code, but it is proven in the Claude app.', /must not say automatic saving is proven/],
+  ['the security policy may not speak of turned on automatic notes', 'SECURITY.md', 'The person turned on automatic notes, which is not tested in Claude.', /must not promote automatic saving/],
 ]) {
   test(name, async t => {
     const plugin = process.env.PLUGIN_ROOT;

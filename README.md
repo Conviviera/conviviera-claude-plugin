@@ -13,7 +13,7 @@ Set `PLUGIN_ROOT` to the directory containing the plugin manifests. Use Node 20 
 PLUGIN_ROOT=/path/to/plugin node sessions-smoke.mjs
 ```
 
-For 3.x, set `DIRECTORY_ROOT` to a clean checkout of the branch prepared for Anthropic. The check compares the two skills, license and server declaration to the marketplace source, checks both manifests and limits the payload to the seven directory files. The listing README and documentation links are specific to the directory.
+For 3.x, set `DIRECTORY_ROOT` to a clean checkout of the branch prepared for Anthropic. The check compares the two skills, license and server declaration to the marketplace source, checks both manifests and limits the payload to the eight directory files. The listing README and documentation links are specific to the directory.
 
 Run `PLUGIN_ROOT=/path/to/plugin node --test sessions-smoke.test.mjs` to test the 3.x browser checks offline with simulated responses.
 

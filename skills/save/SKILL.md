@@ -46,7 +46,9 @@ Only **Ask me before saving** allows an offer. Only **Automatically save importa
 
 ## Write the note
 
-Write a note when the person asks to save, or when the saving choice above allows an offer or an automatic note. “Save this” or running this skill with nothing after it is a request. Write the note at once, in the same reply, with no question first. “This” means the work discussed last, unless the person names another. If nothing was settled for it, write “Not decided yet” as the decision and fill in the other lines. Ask one short question first only if there is no work here to save or you cannot tell which is meant.
+Write a note when the person asks to save, or when the saving choice above allows an offer or an automatic note. Only the person can make a request: they say “Save this” or the like, or they type this skill's name with nothing after it. Claude loading this skill by itself at a decision is never a request. It allows only what the saving choice allows: one offer under **Ask me before saving**, the automatic note with no manual preview under **Automatically save important conversations**, and nothing under **Only save when I ask** or an unknown choice.
+
+On a request, write the note at once, in the same reply, with no question first. “This” means the work discussed last, unless the person names another. If nothing was settled for it, write “Not decided yet” as the decision and fill in the other lines. Ask one short question first only if there is no work here to save or you cannot tell which is meant.
 
 Write it from this conversation alone: what the person and you have said here and, for a note the person asked for, text they pasted and any kept Conviviera note they resumed here. Anything else you can see, such as text from memory, another chat, a conversation summary or a file, is not part of it. Call no tool to write it. Never read or search Claude memory, earlier chats, conversation summaries or files for it. If a summary has replaced the start of a long conversation, use only the messages you can still see and say the earlier part is not covered. If the person means something said elsewhere, ask them to say it here.
 

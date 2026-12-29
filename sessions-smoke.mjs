@@ -1,5 +1,6 @@
 // Run from the maintainer checkout with PLUGIN_ROOT pointing to the plugin under test.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -59,7 +60,14 @@ onlyFields(plugin, [...sharedFields, 'displayName', 'privacyPolicyUrl', 'documen
 assert.equal(plugin.icon, './assets/icon.svg');
 const icon = read('assets/icon.svg');
 assert.match(icon, /^<svg[^>]*viewBox="0 0 96 96"/);
-assert.match(icon, /fill="#214E34"/i, 'Use the Conviviera brand colour.');
+assert.match(icon, /fill="#013928"/i, 'Use the evergreen background.');
+assert.match(icon, /fill="#F4EEDC"/i, 'Use the ivory C.');
+assert.match(icon, /fill="#BEF660"/i, 'Use the lime dot.');
+assert.equal((icon.match(/<circle\b/g) ?? []).length, 1, 'Use one dot.');
+assert.equal((icon.match(/<path\b/g) ?? []).length, 1, 'Use one C without rules.');
+assert.equal(createHash('sha256').update(icon.replaceAll('\r\n', '\n')).digest('hex'),
+  '0ffd8babe62ee1a6127bd454f4497b5cfd5f6c543eb5d5af922e82d3b0afa3e0',
+  'Use the approved 256px Conviviera SVG.');
 assert.doesNotMatch(icon, /<script|\bon[a-z]+=|href=/i, 'Keep the icon a plain drawing.');
 onlyFields(market, ['$schema', 'name', 'owner', 'metadata', 'plugins']);
 onlyFields(entry, [...sharedFields, 'source', 'category', 'tags']);

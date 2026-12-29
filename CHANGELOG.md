@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.4 — 2026-12-29
+
+- Updated the listing icon to Conviviera’s approved ivory C and lime dot on evergreen. Save, Resume, permissions and the server connection are unchanged.
+
 ## 3.1.3 — 2026-12-26
 
 - Resume now knows that you can write a note on Conviviera’s Notes page, without an AI. If it can’t find a note, it asks which app saved it or whether you wrote it there.

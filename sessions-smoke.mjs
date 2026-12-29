@@ -120,6 +120,20 @@ assert.match(save, /never send it again with another reason/i, 'A refusal is nev
 assert.match(save, /never guess a title/i, 'Save never guesses a title.');
 assert.match(save, /Save as \[exact chat title\]/, 'A missing title is supplied with the approval.');
 assert.match(save, /Never present it as this chat's title/, 'A suggested title in Claude Code is never called the chat title.');
+// Claude Code has no chat title. A short title is the rule there in every saving choice, also when the save tool's
+// title description is the automatic one. The blank title comes back only where the tool forbids a suggestion.
+assert.match(save, /In Claude Code there is no chat title to copy, so a short title of your own is the rule\./,
+  'In Claude Code a short title is the rule.');
+assert.match(save, /It overrides this rule only where it forbids a suggested title or demands this chat's exact title\./,
+  'The save tool overrides the Claude Code title rule only by forbidding a suggestion or demanding the exact chat title.');
+assert.match(save, /Put a short title of your own for the work in the preview[^.!?]*whichever saving choice the connection has\./,
+  'A requested note or an offer in Claude Code gets a suggested title in every saving choice.');
+assert.match(save, /Use the blank title rule of the Claude app only where that description forbids a suggested title or demands this chat's exact title\./,
+  'In Claude Code the blank title is the exception.');
+assert.match(save, /\*\*An automatic note\.\*\* Use a short factual title of your own that is safe to store\. Only where that description forbids one/,
+  'An automatic note in Claude Code gets a short title unless the tool forbids one.');
+assert.match(save, /When the preview is a question with choices, put those words inside the question with the title/,
+  'The words that the title is a suggestion go inside the question.');
 assert.match(save, /without a receipt, never say a note was saved/i, 'Save reports only a receipt.');
 assert.match(save, /never claim a failed save succeeded/i);
 assert.match(save, /every save is a tool call you make in this conversation/i,

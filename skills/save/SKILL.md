@@ -22,13 +22,13 @@ Suggest refreshing the tools list afterwards. Offer a handoff to copy in the mea
 
 The person chooses in **Connections** when this connection may save. There are three choices: **Ask me before saving**, **Only save when I ask** and **Automatically save important conversations**. Learn the current choice from the service every time. Never take it from memory, an earlier chat, an earlier result or the wording of this skill. A cancellation or a no needs no lookup.
 
-How you learn it depends on what this conversation offers.
+How you learn it depends on the app and on what this conversation offers. Tell the two apps apart by the tools, never by guessing. Where `get_saving_preference` is offered, this is the Claude app. Where it is not offered, this is Claude Code only if this session's own instructions tell you that you are running in Claude Code. If you cannot tell, follow the rules for the Claude app.
 
 - **`get_saving_preference` is offered.** Call it with no arguments before any offer, automatic save or requested preview, and call it again right before sending. Use `mode`, `allowed_reasons` and `instructions` only from that fresh result. Where its instructions are stricter than this skill, follow them. If a call fails, or the second result differs from the first, stop, send nothing and say that nothing was saved.
-- **It is not offered, and the save tool lists choices for `save_reason`.** This is usual in Claude Code. Read the listed choices and the save tool's current description each time.
-- **Neither.** Never offer and never save automatically. On a direct request, show the preview. If the save tool has a `save_reason` field, ask in the same question which of the three choices this connection has in **Connections**. Send `requested` for **Only save when I ask** and `approved` for either other choice the person confirms. Stop if they are unsure. If the tool has no such field, leave it out.
+- **In Claude Code only, it is not offered and the save tool lists choices for `save_reason`.** Read the listed choices and the save tool's current description each time. A changed choice reaches Claude Code only after the tools list is refreshed or a new session starts. Say so if the person tells you they changed it.
+- **Neither.** This also covers the Claude app whenever `get_saving_preference` is not offered, even if the save tool lists choices there. Treat the choice as unknown. Never offer and never save automatically. On a direct request, show the preview. If the save tool has a `save_reason` field, ask in the same question which of the three choices this connection has in **Connections**. Send `requested` for **Only save when I ask** and `approved` for either other choice the person confirms. Stop if they are unsure, or if the tool lists choices and the reason is not among them. If the tool has no such field, leave it out.
 
-Then act on the choice.
+Then act on the choice. Where a line below speaks of listed choices, it applies in Claude Code only.
 
 - **Ask me before saving.** The mode is `prompt`, or only `approved` is listed and the save tool's description says to offer a note. Offer once, as described below, or write the note on request. Send `approved` after approval.
 - **Only save when I ask.** The mode is `request`, or only `requested` is listed. Never offer. Wait for a direct request, then send `requested` after approval.

@@ -26,9 +26,9 @@ A new connection with Save on starts with **Ask me before saving**. You can chan
 
 - **Ask me before saving.** Claude can offer a note once when you settle an important decision with a next step. It also writes one when you ask. Either way you see the preview and approve it once.
 - **Only save when I ask.** Claude never offers. It writes a note only when you ask, and you approve the preview once.
-- **Automatically save important conversations.** This is off unless you turn it on. Claude can then send a short note of a decision, its source and the next step without a preview. It does so only inside a chat, when Claude itself decides the decision is important and uses the Save tool. Nothing watches your chats or runs in the background, Claude can miss a decision, and Claude may still ask your permission to use the tool. An automatic note needs the chat’s exact title, so Claude may ask for it or skip the note. When you ask for a note yourself, you still get a preview.
+- **Automatically save important conversations.** This is off unless you turn it on. Claude can then send a short note of a decision, its source and the next step without a preview. It does so only inside a chat, when Claude itself decides the decision is important and uses the Save tool. Nothing watches your chats or runs in the background, Claude can miss a decision, and Claude may still ask your permission to use the tool. In the Claude app an automatic note needs the chat’s exact title, so Claude may ask for it or skip the note. In Claude Code it gets a short title. When you ask for a note yourself, you still get a preview.
 
-The plugin follows the option Conviviera reports for the connection each time. A connection made before these options existed keeps its earlier rules until you choose one. Until then Claude saves only when you ask.
+The plugin follows the option Conviviera reports for the connection each time. In the Claude app, Claude asks for it before each note. In Claude Code it reads the option from the Save tool, so a changed option applies after you refresh the tools list or start a new session. A connection made before these options existed keeps its earlier rules until you choose one. Until then Claude saves only when you ask.
 
 Once a connection has one of these options, a note you approve is kept straight away and appears on your Calendar. A connection on its earlier rules may hold the note in **Review** until you choose **Keep**. Claude tells you which. Pending notes expire after 30 days.
 
@@ -54,7 +54,7 @@ Claude writes a short note from that conversation alone, including text you past
 
 You see the exact title, note and destination before anything is sent. Say yes to save it, ask for a change or cancel. A changed note is shown again and needs a new yes. Silence is not a yes.
 
-The title is the one you give, or the chat’s own title when Claude can see it. Claude doesn’t guess, shorten or make up a title. If it has none, it shows the note with a blank title and asks you to reply “Save as” followed by the exact title. That one reply names the note and approves it. The note itself carries the project name, so you can still resume by project.
+The title is the one you give, or the chat’s own title when Claude can see it. In the Claude app, Claude doesn’t guess, shorten or make up a title. If it has none, it shows the note with a blank title and asks you to reply “Save as” followed by the exact title. That one reply names the note and approves it. Claude Code has no chat title, so there Claude suggests a short title in the preview and says it is a suggestion. You can change it before you say yes. The note itself carries the project name, so you can still resume by project.
 
 To pick the decision or its name, say so, as in “Save this decision as Pickup pilot.” You can also give your own wording. Claude uses it as written or asks you to revise it, and never changes it silently.
 

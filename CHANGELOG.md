@@ -20,6 +20,20 @@
 - The icon is the approved evergreen one, as in 3.1.5.
 - No change to the server address, permissions or tool names. The skills still hold no web address and no typed command.
 
+## 3.1.5 — 2026-12-30
+
+- The listing and README now open with what you get: saved notes, a new chat that knows the plan, a private calendar and your choice of apps.
+- One everyday project, Kitchen renovation, replaces the earlier examples in the README and both skills. The skills’ rules are unchanged.
+- The README uses the current names on Conviviera. Save is **On** or **Off**, and new connections start with **Ask me before saving**.
+- It no longer says that Claude never offers to save. With **Ask me before saving**, Claude may offer a note when you settle an important decision. **Only save when I ask** stops offers.
+- It says which connections may still hold a note in **Review**, and that the version 2 update comes before you connect.
+- The directory listing now has the approved evergreen icon that GitHub has used since 3.1.4.
+- No change to the server address, permissions or tools.
+
+## 3.1.4 — 2026-12-29
+
+- Updated the listing icon to Conviviera’s approved ivory C and lime dot on evergreen. Save, Resume, permissions and the server connection are unchanged.
+
 ## 3.1.3 — 2026-12-26
 
 - Resume now knows that you can write a note on Conviviera’s Notes page, without an AI. If it can’t find a note, it asks which app saved it or whether you wrote it there.

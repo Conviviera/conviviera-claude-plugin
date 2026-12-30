@@ -106,9 +106,12 @@ if (process.env.DIRECTORY_ROOT) {
   const directory = resolve(process.env.DIRECTORY_ROOT);
   const shipped = path => readFileSync(join(directory, path), 'utf8');
   assert.deepEqual(inventory(directory), directoryFiles.sort(), 'Only end-user files belong in the directory plugin.');
-  for (const path of ['LICENSE', '.mcp.json', 'assets/icon.svg', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
+  for (const path of ['LICENSE', '.mcp.json', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
     assert.equal(shipped(path).replaceAll('\r\n', '\n'), read(path).replaceAll('\r\n', '\n'), `Changed ${path}`);
   }
+  // 3.1.5 changes text only, so the listing keeps the icon that 3.1.3 has live. GitHub has the evergreen icon since 3.1.4.
+  assert.equal(createHash('sha256').update(shipped('assets/icon.svg').replaceAll('\r\n', '\n')).digest('hex'),
+    '62ff9e4292b12d14c54eca1c0ec0d3b17a4cc9649a87c345225a465fdb34b4cf', 'Keep the live listing icon.');
   // Both listings send a newcomer to the setup page, where an account starts. The guide is the documentation.
   assert.equal(plugin.homepage, 'https://conviviera.com/connect/?app=claude');
   assert.equal(entry.homepage, plugin.homepage);

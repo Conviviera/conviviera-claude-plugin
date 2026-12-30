@@ -85,7 +85,7 @@ When there is no such title, suggest a short one in the preview. This is the sam
 
 Read the fresh result's instructions, where there is one, and the save tool's own description of its title each time. They override a title of your own only where they forbid one or demand this chat's exact title. Wording that asks for the exact title the person approved does not forbid a suggestion, because the suggested title becomes that title once the person approves it. Where they do override it, follow them.
 
-- **A note with a preview.** Show the preview with the title left blank, ask the person for the title in the way those instructions say and wait. The one reply that supplies the title that way also approves the unchanged note. From a reply such as Save as “Pickup pilot”, use only the text inside the quotes. A bare yes or **Save** does not approve a preview with a blank title.
+- **A note with a preview.** Show the preview with the title left blank, ask the person for the title in the way those instructions say and wait. The one reply that supplies the title that way also approves the unchanged note. From a reply such as Save as “Kitchen renovation”, use only the text inside the quotes. A bare yes or **Save** does not approve a preview with a blank title.
 - **An automatic note.** Send nothing. If those instructions give a question to ask for the title, ask only that and follow them. Otherwise say in one line that no note was saved because it needs a title, and that the person can ask to save it.
 
 The chat's title may not name the project. So put the project's own name and the person's words in the note itself, where a later search by project name finds them.
@@ -106,7 +106,7 @@ Where `get_saving_preference` is offered, call it again now and stop if it fails
 
 Report only what the receipt confirms, in one or two lines. Without a receipt, never say a note was saved.
 
-- If kept, say it is kept and on **Calendar**, and show the link the receipt gives. No visit to the website is needed. Suggest resuming by name in a new chat, for example “Resume Pickup pilot.” If the receipt says Read is off, say instead that Claude cannot find the note later until Read is on in **Connections**.
+- If kept, say it is kept and on **Calendar**, and show the link the receipt gives. No visit to the website is needed. Suggest resuming by name in a new chat, for example “Resume Kitchen renovation.” If the receipt says Read is off, say instead that Claude cannot find the note later until Read is on in **Connections**.
 - If pending, show the review link and explain that the person must choose **Keep** in **Review** before the note can be retrieved.
 - If a retry confirms only delivery, report it as given and do not infer more. Show any link it returns and do not ask the person to save again.
 - If the reply says nothing was saved and to refresh the app's tools, say nothing was saved. Tell the person in words to refresh this app's tools and check the saving option in **Connections**. Do not send it again with another reason.

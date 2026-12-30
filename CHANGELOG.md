@@ -7,7 +7,8 @@
 - The README uses the current names on Conviviera. Save is **On** or **Off**, and new connections start with **Ask me before saving**.
 - It no longer says that Claude never offers to save. With **Ask me before saving**, Claude may offer a note when you settle an important decision. **Only save when I ask** stops offers.
 - It says which connections may still hold a note in **Review**, and that the version 2 update comes before you connect.
-- No change to the server address, permissions, tools or icon.
+- The directory listing now has the approved evergreen icon that GitHub has used since 3.1.4.
+- No change to the server address, permissions or tools.
 
 ## 3.1.4 — 2026-12-29
 

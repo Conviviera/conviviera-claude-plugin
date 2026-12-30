@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.5 — 2026-12-30
+
+- The listing and README now open with what you get: saved notes, a new chat that knows the plan, a private calendar and your choice of apps.
+- One everyday project, Kitchen renovation, replaces the earlier examples in the README and both skills. The skills’ rules are unchanged.
+- The README uses the current names on Conviviera. Save is **On** or **Off**, and new connections start with **Ask me before saving**.
+- It no longer says that Claude never offers to save. With **Ask me before saving**, Claude may offer a note when you settle an important decision. **Only save when I ask** stops offers.
+- It says which connections may still hold a note in **Review**, and that the version 2 update comes before you connect.
+- No change to the server address, permissions, tools or icon.
+
 ## 3.1.4 — 2026-12-29
 
 - Updated the listing icon to Conviviera’s approved ivory C and lime dot on evergreen. Save, Resume, permissions and the server connection are unchanged.
@@ -64,7 +73,7 @@
 
 ## 3.0.1 — 2026-12-15
 
-- Reworded the listing, README and both skills to match Conviviera in ChatGPT. Pick up where you left off, with the same decision, source and next step layout and the same Pickup pilot examples.
+- Reworded the listing, README and both skills to match Conviviera in ChatGPT. Pick up where you left off, with the same decision, source and next step layout and the same examples.
 - Resume now answers in two parts. From your kept note reports what was saved. Proposed by Claude holds the new work. A request that names a project and refers to earlier agreed work can start a lookup by project name.
 - Save describes the short handoff layout and can write a handoff to copy into another AI without saving it. Save still sends only the exact note the member supplies and approves. Claude does not write notes from chat history, files or memory.
 - No change to the server address, permissions or tools.

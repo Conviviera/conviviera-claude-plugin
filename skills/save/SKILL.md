@@ -61,7 +61,7 @@ Use only this plugin's bundled Conviviera connection. Call `conviviera_save_sess
 Report only what the receipt confirms, in one or two lines.
 
 - If pending, show the review link and explain that the person must choose **Keep** in **Review** before the note can be retrieved.
-- If kept, suggest resuming by name in a new chat, for example “Resume Pickup pilot.” If the receipt says Read is off, say instead that Claude cannot find the note later until Read is on in **Connections**.
+- If kept, suggest resuming by name in a new chat, for example “Resume Kitchen renovation.” If the receipt says Read is off, say instead that Claude cannot find the note later until Read is on in **Connections**.
 - If a retry confirms only delivery, do not infer more. Show any link it returns and do not ask the person to save again.
 - If saving is off, say nothing was saved, point to **Connections** and say the text above can be copied. If the service rejects the wording, say what it asked for, show a revised preview and wait again. Never claim a failed save succeeded.
 

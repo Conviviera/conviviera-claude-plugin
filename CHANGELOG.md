@@ -17,6 +17,7 @@
 - Resume gives the number of notes waiting for **Keep** only when a search finds nothing, not with a list of possible matches.
 - When Claude has no tool to read notes, Resume says that Read may be off in **Connections**. This is the same in the Claude app and in Claude Code.
 - The listing and README no longer say that Claude saves only when you ask. They open with what you get, the Calendar included, and use one everyday example, Kitchen renovation, as in 3.1.5.
+- The icon is the approved evergreen one, as in 3.1.5.
 - No change to the server address, permissions or tool names. The skills still hold no web address and no typed command.
 
 ## 3.1.3 — 2026-12-26

@@ -16,7 +16,7 @@
 - Resume reads the whole note before it quotes it, because a search result can be cut short. It says that the search looks for the name as one phrase.
 - Resume gives the number of notes waiting for **Keep** only when a search finds nothing, not with a list of possible matches.
 - When Claude has no tool to read notes, Resume says that Read may be off in **Connections**. This is the same in the Claude app and in Claude Code.
-- The listing and README no longer say that Claude saves only when you ask.
+- The listing and README no longer say that Claude saves only when you ask. They open with what you get, the Calendar included, and use one everyday example, Kitchen renovation, as in 3.1.5.
 - No change to the server address, permissions or tool names. The skills still hold no web address and no typed command.
 
 ## 3.1.3 — 2026-12-26
@@ -79,7 +79,7 @@
 
 ## 3.0.1 — 2026-12-15
 
-- Reworded the listing, README and both skills to match Conviviera in ChatGPT. Pick up where you left off, with the same decision, source and next step layout and the same Pickup pilot examples.
+- Reworded the listing, README and both skills to match Conviviera in ChatGPT. Pick up where you left off, with the same decision, source and next step layout and the same examples.
 - Resume now answers in two parts. From your kept note reports what was saved. Proposed by Claude holds the new work. A request that names a project and refers to earlier agreed work can start a lookup by project name.
 - Save describes the short handoff layout and can write a handoff to copy into another AI without saving it. Save still sends only the exact note the member supplies and approves. Claude does not write notes from chat history, files or memory.
 - No change to the server address, permissions or tools.

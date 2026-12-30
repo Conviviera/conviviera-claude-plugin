@@ -5,15 +5,15 @@
     "url": "https://conviviera.com"
   },
   "metadata": {
-    "description": "Pick up where you left off in Claude. Save a decision and next step privately, then resume by name.",
-    "version": "3.1.4"
+    "description": "Save what you decided and what's next from a Claude chat, then pick it up in a new one. Notes you keep appear by day on your private Conviviera calendar.",
+    "version": "3.1.5"
   },
   "plugins": [
     {
       "name": "conviviera",
       "source": "./",
-      "description": "Pick up where you left off. Save a decision, its source and the next step privately when you ask, then resume in a fresh Claude conversation or copy a handoff into another AI.",
-      "version": "3.1.4",
+      "description": "Save what you decided and what's next from a Claude chat, then pick it up in a new one. Notes you keep appear by day on your private Conviviera calendar.",
+      "version": "3.1.5",
       "author": {
         "name": "Conviviera Corp.",
         "url": "https://conviviera.com"

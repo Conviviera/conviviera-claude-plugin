@@ -1,0 +1,16 @@
+{
+  "name": "conviviera",
+  "displayName": "Conviviera",
+  "description": "Pick up where you left off. Save decisions, sources and next steps privately. Resume in a fresh chat or copy a handoff into another AI.",
+  "author": {
+    "name": "Conviviera Corp."
+  },
+  "logo": "assets/icon.svg",
+  "skills": [],
+  "mcpServers": {
+    "conviviera": {
+      "type": "http",
+      "url": "https://connect.conviviera.com/mcp"
+    }
+  }
+}

@@ -50,6 +50,8 @@ For a connection on its earlier rules, you can change which notes wait in **Conn
 
 Claude normally asks before it uses the Save tool. If you choose to always allow it, only Claude checks that you said yes before a note is sent. Don’t choose that if Claude works with files or web pages you don’t trust.
 
+If you also use Grok Build, it can load this plugin from Claude Code. A small file in the plugin gives Grok Build its own Conviviera address, so you can sign in there. Claude doesn’t use that file. The Save and Resume steps on this page are for Claude. For Grok Build, install Conviviera there too.
+
 ## Save this decision
 
 In a chat where you’ve settled something, this is enough.

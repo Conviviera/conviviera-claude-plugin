@@ -1,15 +1,15 @@
 # Conviviera
 
-Stop explaining the same project to Claude again.
+Stop explaining the same project to every new AI chat.
 
-Conviviera saves short notes about what you decided and what comes next, so a new chat can carry on from there.
+Conviviera is a private memory for your project decisions across Claude and ChatGPT. It saves short notes about what you decided, why and the next step, so a new chat can pick up where you left off. It’s separate from Claude’s own memory.
 
 **What you get**
 
 - **Saved notes:** say “Save this” and Claude writes a short note. You see the exact text first, and it’s saved only after you say yes.
 - **A new chat that knows the plan:** say “Resume Kitchen renovation” and Claude shows what you decided, why, and what’s next.
 - **A private calendar:** sign in at conviviera.com to see the notes you kept, by day and by the app they came from.
-- **Your choice of apps:** Claude reads only its own notes unless you allow more. You can also copy a note into another AI yourself.
+- **Your other AI apps:** connect ChatGPT to the same Conviviera account and save notes there too. Claude reads only its own notes until you choose **All apps** for it. You can also copy a note into any other AI yourself.
 
 **For example**
 

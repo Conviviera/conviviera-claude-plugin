@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Use when asked to resume a named project from a kept Conviviera note, to continue work the person says was decided or saved earlier for a named project, or to pick up where they left off without naming a project when this conversation holds nothing to continue. Also use to read a named project brief the person has explicitly approved for Claude. Skip new, generic or unrelated tasks.
+description: Pick up where you left off from a note you kept in Conviviera. Use for “Resume Kitchen renovation”, for work you decided or saved earlier on a named project, or for “Where were we?” when this chat has nothing to continue. Also reads a project brief you approved for Claude. Not for new or unrelated tasks.
 user-invocable: true
 argument-hint: "[project name, note name, selected note reference or exact project brief name]"
 ---

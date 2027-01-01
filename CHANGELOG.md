@@ -18,7 +18,8 @@
 - When Claude has no tool to read notes, Resume says that Read may be off in **Connections**. This is the same in the Claude app and in Claude Code.
 - The listing and README no longer say that Claude saves only when you ask. They open with what you get, the Calendar included, and use one everyday example, Kitchen renovation, as in 3.1.5.
 - The icon is the approved evergreen one, as in 3.1.5.
-- No change to the server address, permissions or tool names. The skills still hold no web address and no typed command.
+- If you also use Grok Build, this plugin no longer stops Conviviera from connecting there. Grok Build imports plugins from Claude Code. It used this plugin’s Claude address and ended at “Connection stopped”. A small manifest for Grok Build now gives it the right address. Grok Build also no longer shows the two Claude skills, which name tools that Grok does not have.
+- No change in Claude to the server address, permissions or tool names. The skills still hold no web address and no typed command.
 
 ## 3.1.5 — 2026-12-30
 

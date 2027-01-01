@@ -40,7 +40,7 @@ A new connection with Save on starts with **Ask me before saving**. You can chan
 - **Ask me before saving.** Claude can offer a note once when you settle an important decision with a next step. It also writes one when you ask. Either way you see the preview and approve it once.
 - **Only save when I ask.** Claude never offers. It writes a note only when you ask, and you approve the preview once.
 
-Conviviera has a third option, **Automatically save important conversations**. It is not tested in Claude or Claude Code yet, so don’t rely on it here. If you choose it anyway, Claude may send a short note of a decision without a preview, or it may send nothing. An automatic note gets the title you gave or the chat’s own title. If there is none, Claude gives it a short title and tells you. Nothing watches your chats or runs in the background. When you ask for a note yourself, you still get a preview.
+Conviviera has a third option, **Automatically save important conversations**. It is not tested in Claude or Claude Code yet, so don’t rely on it here. If you choose it anyway, Claude may send a short note of a decision without a preview, or it may send nothing. An automatic note gets the title you gave or the chat’s own title. If there is none, Claude Code gives it a short title and tells you. The Claude app saves nothing yet and asks you for the chat’s exact title. Nothing watches your chats or runs in the background. When you ask for a note yourself, you still get a preview.
 
 The plugin follows the option Conviviera reports for the connection each time. In the Claude app, Claude asks for it before each note. In Claude Code it reads the option from the Save tool, so a changed option applies after you refresh the tools list or start a new session. A connection made before these options existed keeps its earlier rules until you choose one. Until then Claude saves only when you ask.
 
@@ -87,7 +87,7 @@ With Read on, open a fresh chat and use the name alone.
 
 > Resume Kitchen renovation.
 
-Use the project name or the note’s title as it was saved. Claude searches for it as one phrase, so a reworded name may find nothing. If Read is off, Claude can’t look up notes and points you to **Connections**.
+Use the project name or the note’s title as it was saved. Claude looks for it as written, then for notes that hold its words, so a reworded name may find nothing. If Read is off, Claude can’t look up notes and points you to **Connections**.
 
 Claude reports the saved decision, source and next step under **From your kept note**, with any key details, finished work and open questions the note holds. Anything it drafts next appears under **Proposed by Claude**. If several notes match, choose which one to resume. If notes disagree, Claude points that out and asks. It doesn’t assume the newer one is right.
 

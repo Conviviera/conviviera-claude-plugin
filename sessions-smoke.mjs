@@ -9,6 +9,7 @@ const root = resolve(process.env.PLUGIN_ROOT);
 const read = path => readFileSync(join(root, path), 'utf8');
 const json = path => JSON.parse(read(path));
 const endpoint = 'https://connect.conviviera.com/mcp/sessions';
+const grokEndpoint = 'https://connect.conviviera.com/mcp';
 const issuer = new URL(endpoint).origin;
 const skills = { save: 'conviviera_save_session', resume: 'conviviera_recall_sessions' };
 
@@ -28,7 +29,7 @@ function inventory(base, directory = '') {
 }
 
 const directoryFiles = [
-  '.claude-plugin/marketplace.json', '.claude-plugin/plugin.json', '.mcp.json',
+  '.claude-plugin/marketplace.json', '.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', '.mcp.json',
   'LICENSE', 'README.md', 'assets/icon.svg',
   ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`),
 ];
@@ -38,6 +39,17 @@ const expected = [
 ];
 assert.deepEqual(inventory(root), expected.sort(), 'Unexpected files in the marketplace checkout.');
 assert.deepEqual(json('.mcp.json'), { mcpServers: { conviviera: { type: 'http', url: endpoint } } });
+
+// Grok Build imports plugins from Claude Code. It reads this manifest before Claude's, and Claude Code ignores it.
+// Both Conviviera plugins share one name, and Grok Build merges them only when the address is the same. Without this
+// file it signs in at Claude's address, which refuses Grok. Claude's skills name tools that Grok does not get.
+const grok = json('.cursor-plugin/plugin.json');
+assert.deepEqual(Object.keys(grok).sort(), ['author', 'description', 'displayName', 'logo', 'mcpServers', 'name', 'skills']);
+assert.equal(grok.name, 'conviviera');
+assert.equal(grok.displayName, 'Conviviera');
+assert.deepEqual(grok.mcpServers, { conviviera: { type: 'http', url: grokEndpoint } }, 'Use the address of the Grok plugin.');
+assert.deepEqual(grok.skills, [], "Keep Claude's skills out of Grok Build.");
+assert.equal(grok.logo, 'assets/icon.svg');
 
 const plugin = json('.claude-plugin/plugin.json');
 const market = json('.claude-plugin/marketplace.json');
@@ -224,7 +236,7 @@ if (process.env.DIRECTORY_ROOT) {
   const directory = resolve(process.env.DIRECTORY_ROOT);
   const shipped = path => readFileSync(join(directory, path), 'utf8');
   assert.deepEqual(inventory(directory), directoryFiles.sort(), 'Only end-user files belong in the directory plugin.');
-  for (const path of ['LICENSE', '.mcp.json', 'assets/icon.svg', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
+  for (const path of ['LICENSE', '.mcp.json', '.cursor-plugin/plugin.json', 'assets/icon.svg', ...Object.keys(skills).map(name => `skills/${name}/SKILL.md`)]) {
     assert.equal(shipped(path).replaceAll('\r\n', '\n'), read(path).replaceAll('\r\n', '\n'), `Changed ${path}`);
   }
   // Both listings send a newcomer to the setup page, where an account starts. The guide is the documentation.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.6 — Unreleased
+
+- The listing now says first what Conviviera is for: memory for your project decisions across Claude and ChatGPT. It also says that Claude reads notes from your other AI apps only if you allow it.
+- The short texts for Save and Resume say what each one does for you. When Claude uses them has not changed.
+- The README opens the same way, says that Conviviera is separate from Claude’s own memory and names the **All apps** choice. The Calendar stays in the README.
+- No change to how a note is written, shown, approved or saved, or to the server address, permissions or tools.
+
 ## 3.1.5 — 2026-12-30
 
 - The listing and README now open with what you get: saved notes, a new chat that knows the plan, a private calendar and your choice of apps.

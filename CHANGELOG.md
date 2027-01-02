@@ -2,6 +2,8 @@
 
 ## 3.2.0 — Unreleased
 
+- The listing now says first what Conviviera is for: memory for your project decisions across Claude and ChatGPT. It also says that Claude reads notes from your other AI apps only if you allow it. The README opens the same way.
+- Both skills have shorter descriptions in plain words.
 - Save now follows the saving option you choose for each connection in **Connections**. Before, the plugin told Claude never to offer a note, whatever you had chosen.
 - **Ask me before saving**: Claude can offer a note once when you settle an important decision with a next step. You approve the preview once.
 - **Only save when I ask**: Claude never offers and saves only when you ask.

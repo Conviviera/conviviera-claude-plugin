@@ -1,7 +1,7 @@
 {
   "name": "conviviera",
   "displayName": "Conviviera",
-  "description": "Save what you decided and what's next from a Claude chat, then pick it up in a new one. Notes you keep appear by day on your private Conviviera calendar.",
+  "description": "Memory for your project decisions across Claude and ChatGPT. Save a private note of what you decided, why and the next step, then pick up where you left off in a new chat. Claude reads notes from your other AI apps only if you allow it.",
   "version": "3.2.0",
   "author": {
     "name": "Conviviera Corp.",
@@ -11,6 +11,9 @@
   "repository": "https://github.com/Conviviera/conviviera-claude-plugin",
   "license": "MIT",
   "keywords": [
+    "memory",
+    "decisions",
+    "chatgpt",
     "handoff",
     "notes",
     "projects",
